@@ -48,7 +48,7 @@ export function dersNotuKartAnahtari(not: { slug: string }): string {
 }
 
 export function paylasimGorselYolu(tur: PaylasimTuru, anahtar: string): string {
-  return `/og/${tur}/${paylasimAnahtari(anahtar)}`;
+  return `/og/${tur}/${paylasimAnahtari(anahtar)}.png`;
 }
 
 type Girdi = {

@@ -36,12 +36,12 @@ test('sorgu adreste gelince hem hesaplama aracı hem madde sonucu listelenir', a
   }
 });
 
-test('kanun kısaltması ve madde numarası sunucuda doğrudan maddeye yönlenir (proxy.ts)', async () => {
+// 2026-11'den beri sabit yayın: sunucudaki proxy.ts yok, yönlendirmeyi sayfadaki AraExactRedirect yapar.
+test('kanun kısaltması ve madde numarası doğrudan maddeye yönlenir (AraExactRedirect)', async () => {
   const { sayfa, yanit, hatalar } = await ac('/ara?q=TBK%2049');
   try {
     assert.equal(yanit.status(), 200);
-    assert.equal(new URL(sayfa.url()).pathname, '/mevzuat/tbk/madde-49');
-    assert.equal(yanit.request().redirectedFrom()?.url().includes('/ara?q='), true);
+    await sayfa.waitForURL((u) => u.pathname === '/mevzuat/tbk/madde-49', { timeout: 30_000 });
     assert.match(await sayfa.locator('h1').first().innerText(), /49/);
     assert.deepEqual(hatalar, []);
   } finally {

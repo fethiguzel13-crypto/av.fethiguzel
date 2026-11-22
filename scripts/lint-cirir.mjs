@@ -47,7 +47,7 @@ export function karsilastir(taban, simdi) {
 
 function eslintCalistir() {
   const r = spawnSync(
-    "npx eslint --cache --cache-location logs/.eslintcache -f json app components lib scripts proxy.ts mobile/app-src/src",
+    "npx eslint --cache --cache-location logs/.eslintcache -f json app components lib scripts mobile/app-src/src",
     { cwd: ROOT, shell: true, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }
   );
   const start = r.stdout.indexOf("[");

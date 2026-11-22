@@ -4,13 +4,14 @@
  * 2026-11: Bütün maddeler derlemede sabit HTML olarak üretilir (generateStaticParams), CDN'den fonksiyonsuz sunulur.
  * Önceden her madde ilk istekte fonksiyon çalıştırıyor ve 3 MB'lık kanun paketini HTTP ile indirip ayrıştırıyordu
  * (Vercel veri önbelleği 2 MB üstünü saklamaz); bot taraması Hobby işlemci sınırını birkaç saatte dolduruyordu.
- * Derlemede paket diskten okunur. Kanonik olmayan adresler (308) ve listede olmayanlar çalışma anında üretilir.
+ * Derlemede paket diskten okunur. Site sabit yayındır (output: 'export'): dosya adı `.html` uzantısını taşır, Vercel
+ * cleanUrls ile /mevzuat/tbk/madde-1 adresinden sunar. Kısa adres (/mevzuat/tbk/13) vercel.json'da yönlenir
+ * (lib/yonlendirmeler.mjs); listede olmayan madde CDN'in 404 sayfasıdır, fonksiyon çalışmaz.
  * file-logger Vercel crash is patched in prebuild (patch-next-file-logger.mjs --strict).
  */
 export const runtime = 'nodejs';
 export const dynamic = 'force-static';
-export const dynamicParams = true;
-export const maxDuration = 30;
+export const dynamicParams = false;
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -99,6 +100,8 @@ function diskPaketi(kanunId: string): Pack | null {
   return paketCoz(readFileSync(yol));
 }
 
+const HTML_EKI = '.html';
+
 export async function generateStaticParams({ params }: { params?: { kanunId?: string } } = {}) {
   if (!existsSync(PAKET_DIZINI)) return [];
   const kanunlar = readdirSync(PAKET_DIZINI)
@@ -110,7 +113,7 @@ export async function generateStaticParams({ params }: { params?: { kanunId?: st
     if (!pack) return [];
     g.__mevzuatPacks!.set(kanunId, pack);
     // Yalnız kanonik anahtarlar: diğerleri 308 döner ve sabit üretilmez.
-    return Object.keys(pack).filter((id) => normalizeMaddeId(id) === id).map((id) => ({ kanunId, id }));
+    return Object.keys(pack).filter((id) => normalizeMaddeId(id) === id).map((id) => ({ kanunId, id: `${id}${HTML_EKI}` }));
   });
 }
 
@@ -361,7 +364,8 @@ ${hasCommentary ? 'Şerh akademik niteliktedir.' : ''} Arama: ${code} madde ${n}
 const KALICI_HATA_ONBELLEGI = 'public, max-age=300, s-maxage=3600';
 
 export async function GET(req: Request, ctx: Ctx) {
-  const { kanunId: rawKanun, id: rawId } = await ctx.params;
+  const { kanunId: rawKanun, id: dosyaAdi } = await ctx.params;
+  const rawId = String(dosyaAdi || '').replace(/\.html$/, '');
   const kanunId = String(rawKanun || '').toLowerCase();
   const id = normalizeMaddeId(rawId);
   let origin = SITE;

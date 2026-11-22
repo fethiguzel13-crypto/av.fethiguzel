@@ -5,7 +5,8 @@
  *   npm run build            (önce; koşucu derlemez)
  *   npm run test:e2e         [-- --sadece=arama,mevzuat]
  *
- * Port 3123 boşsa `next start -p 3123`'ü kendisi başlatır, `/` 200 dönünce `e2e/*.e2e.mjs` dosyalarını `node --test` ile koşar
+ * Port 3123 boşsa sabit yayını (out/) Vercel kurallarıyla sunan `scripts/statik-sunucu.mjs`'yi kendisi başlatır
+ * (2026-11'den beri output: 'export'; `next start` yoktur), `/` 200 dönünce `e2e/*.e2e.mjs` dosyalarını `node --test` ile koşar
  * ve sonunda sunucuyu süreç ağacıyla kapatır. Port doluysa hiçbir sürece dokunmadan durur (çıkış 2). Testler tabanı
  * `E2E_TABAN` ortam değişkeninden okur.
  */
@@ -37,8 +38,8 @@ if (karar.eylem === 'dur') {
   console.error(karar.mesaj);
   process.exit(2);
 }
-if (!existsSync(join(KOK, '.next', 'BUILD_ID'))) {
-  console.error('Derleme yok (.next/BUILD_ID). Önce: npm run build');
+if (!existsSync(join(KOK, 'out', 'index.html'))) {
+  console.error('Sabit yayın yok (out/index.html). Önce: npm run build');
   process.exit(2);
 }
 
@@ -47,10 +48,9 @@ const dosyalar = readdirSync(join(KOK, 'e2e'))
   .filter((d) => !sadece.length || sadece.includes(d.replace('.e2e.mjs', '')))
   .map((d) => join('e2e', d));
 
-const sunucu = spawn(process.execPath, [join(KOK, 'node_modules', 'next', 'dist', 'bin', 'next'), 'start', '-p', String(PORT)], {
+const sunucu = spawn(process.execPath, [join(KOK, 'scripts', 'statik-sunucu.mjs'), `--port=${PORT}`], {
   cwd: KOK,
   stdio: ['ignore', 'ignore', 'inherit'],
-  env: { ...process.env, NODE_ENV: 'production' },
 });
 
 let kod = 1;

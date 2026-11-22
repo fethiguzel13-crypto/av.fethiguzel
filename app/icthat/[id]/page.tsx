@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import Link from "@/components/SiteLink";
 import { ExternalLink } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -14,16 +13,19 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-// Mevcut analizler derlemede statik üretilir; sonradan eklenenler ilk ziyarette bir kez çizilip önbellekten
-// sunulur (ISR). Önceden her istek dosya sisteminden okuyan ayrı fonksiyon çağrısıydı (Aylık plan G00).
+// Analizler derlemede sabit üretilir (output: 'export'; yeni analiz bir sonraki yayında gelir). Sabit yayın en az bir
+// sayfa ister: analiz yoksa dizine kapalı tek bir yer tutucu üretilir, karar kartları zaten yalnız analiz varsa bağlanır.
+export const dynamicParams = false;
+const YER_TUTUCU = 'analiz-yok';
 export function generateStaticParams() {
-  return loadAvailableAnalysisIds().map((id) => ({ id }));
+  const idler = loadAvailableAnalysisIds();
+  return (idler.length ? idler : [YER_TUTUCU]).map((id) => ({ id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const data = loadAnalysis(id);
-  if (!data) return { title: 'Analiz Bulunamadı' };
+  if (!data) return { title: 'Analiz Bulunamadı', robots: { index: false, follow: true } };
 
   const desc = data.sections.davaSozeti?.slice(0, 155) || '';
 
@@ -37,7 +39,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AnalysisPage({ params }: Props) {
   const { id } = await params;
   const data = loadAnalysis(id);
-  if (!data) notFound();
+  if (!data) {
+    return (
+      <div className="bg-cream min-h-screen">
+        <Navbar />
+        <main id="main-content" className="pt-40 pb-20 px-6 max-w-3xl mx-auto text-center">
+          <h1 className="text-2xl font-heading font-bold text-charcoal mb-6">Analiz bulunamadı</h1>
+          <Link href="/icthat" className="text-accent-ink hover:underline">Günlük içtihat</Link>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   const { sections, highlight } = data;
 

@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 
+// Sabit yayın (output: 'export'): dosya derlemede bir kez üretilir.
+export const dynamic = 'force-static';
+
 /**
  * Tarama politikası: yalnız arama motorları ve paylaşım önizleme botları.
  *

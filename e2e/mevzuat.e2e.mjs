@@ -60,5 +60,6 @@ test('olmayan madde 404 ve noindex döner', async () => {
 test('kısa madde adresi kalıcı olarak kanonik adrese yönlenir', async () => {
   const yanit = await istek.get('/mevzuat/tbk/1', { maxRedirects: 0 });
   assert.equal(yanit.status(), 308);
-  assert.equal(yanit.headers().location, `${SITE}/mevzuat/tbk/madde-1`);
+  // vercel.json yönlendirmesi (lib/yonlendirmeler.mjs); Vercel hedefi göreli adresle verir.
+  assert.equal(new URL(yanit.headers().location, SITE).pathname, '/mevzuat/tbk/madde-1');
 });

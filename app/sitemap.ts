@@ -4,6 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import { maddeYolu } from '@/lib/madde-yolu';
 
+// Sabit yayın (output: 'export'): dosya derlemede bir kez üretilir.
+export const dynamic = 'force-static';
+
 const baseUrl = 'https://www.avfethiguzel.com';
 
 /**

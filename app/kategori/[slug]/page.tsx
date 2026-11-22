@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }))
 }
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 // Önceden metadata yoktu: sayfa kökün başlığını ve ana sayfa canonical'ını taşıyordu (G06b).
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
