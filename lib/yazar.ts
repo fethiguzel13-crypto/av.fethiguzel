@@ -31,6 +31,7 @@ export type Eser = (typeof ESERLER)[number];
 
 /** Kitap sayfası ve profil sayfaları için Book düğümü; künye alanları yalnız biliniyorsa yazılır. */
 export function kitapLd(k: Eser) {
+  const gorselUrl = `${SITE_URL}${k.image}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Book' as const,
@@ -39,6 +40,15 @@ export function kitapLd(k: Eser) {
     author: yazarRef(),
     publisher: { '@type': 'Organization' as const, name: k.publisher },
     url: k.url,
+    image: {
+      '@type': 'ImageObject',
+      url: gorselUrl,
+      contentUrl: gorselUrl,
+      width: k.imageWidth,
+      height: k.imageHeight,
+      name: `${k.title} — ${PROFILE.name}`,
+      caption: `${PROFILE.name} — ${k.shortTitle}`,
+    },
     inLanguage: 'tr',
     ...('isbn' in k
       ? { isbn: k.isbn, numberOfPages: k.numberOfPages, datePublished: k.datePublished, bookEdition: '1', bookFormat: 'https://schema.org/Paperback' }
@@ -64,6 +74,8 @@ export function yazarPersonDugumu() {
       '@type': 'ImageObject',
       url: `${SITE_URL}${PROFILE.photo}`,
       contentUrl: `${SITE_URL}${PROFILE.photo}`,
+      width: 900,
+      height: 900,
       caption: `${PROFILE.name} — avukat, Erciş / Van`,
     },
     email: PROFILE.email,

@@ -1,5 +1,6 @@
 import { jsonLdHtml } from "@/lib/json-ld";
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { paylasimMeta } from '@/lib/paylasim';
 import Link from "@/components/SiteLink";
 import Navbar from '@/components/Navbar';
@@ -7,7 +8,7 @@ import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
 import { PROFILE, SITE_URL } from '@/lib/profile';
 import { BookOpen, ExternalLink, Scale } from 'lucide-react';
-import { yazarRef } from '@/lib/yazar';
+import { ESERLER, kitapLd } from '@/lib/yazar';
 
 export const metadata: Metadata = {
     title: 'e-Duruşma | Ses ve Görüntünün Nakli Yoluyla Duruşma',
@@ -24,15 +25,8 @@ export const metadata: Metadata = {
 };
 
 export default function EDurusmaHubPage() {
-    const bookLd = {
-        '@context': 'https://schema.org',
-        '@type': 'Book',
-        name: PROFILE.book.title,
-        author: yazarRef(),
-        publisher: { '@type': 'Organization', name: PROFILE.book.publisher },
-        url: PROFILE.book.url,
-        inLanguage: 'tr',
-    };
+    const kitap = ESERLER[0];
+    const bookLd = kitapLd(kitap);
 
     return (
         <div className="bg-cream min-h-screen">
@@ -56,26 +50,44 @@ export default function EDurusmaHubPage() {
                 </p>
 
                 <section className="bg-white border border-charcoal/[0.08] rounded-2xl p-6 sm:p-8 mb-8">
-                    <div className="flex gap-3 mb-4">
-                        <BookOpen className="text-accent shrink-0" size={22} />
-                        <div>
-                            <h2 className="font-heading font-bold text-charcoal text-lg leading-snug">
-                                {PROFILE.book.title}
-                            </h2>
-                            <p className="text-sm text-ink-muted mt-1">
-                                {PROFILE.name} · {PROFILE.book.publisher}
-                            </p>
+                    <div className="flex flex-col sm:flex-row gap-6 items-start">
+                        <figure className="w-44 sm:w-48 shrink-0 mx-auto sm:mx-0">
+                            <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-white shadow-sm">
+                                <Image
+                                    src={kitap.image}
+                                    alt={`${kitap.title} — ${PROFILE.name}`}
+                                    title={`${kitap.title} (${PROFILE.name})`}
+                                    width={kitap.imageWidth}
+                                    height={kitap.imageHeight}
+                                    priority
+                                    className="w-full h-auto block"
+                                    sizes="192px"
+                                />
+                            </div>
+                        </figure>
+                        <div className="flex-1">
+                            <div className="flex gap-3 mb-4">
+                                <BookOpen className="text-accent shrink-0" size={22} />
+                                <div>
+                                    <h2 className="font-heading font-bold text-charcoal text-lg leading-snug">
+                                        {PROFILE.book.title}
+                                    </h2>
+                                    <p className="text-sm text-ink-muted mt-1">
+                                        {PROFILE.name} · {PROFILE.book.publisher}
+                                    </p>
+                                </div>
+                            </div>
+                            <p className="text-sm text-charcoal/65 leading-relaxed mb-5">{PROFILE.book.summary}</p>
+                            <a
+                                href={PROFILE.book.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 bg-accent-solid text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-accent-ink"
+                            >
+                                Seçkin Yayıncılık <ExternalLink size={14} />
+                            </a>
                         </div>
                     </div>
-                    <p className="text-sm text-charcoal/65 leading-relaxed mb-5">{PROFILE.book.summary}</p>
-                    <a
-                        href={PROFILE.book.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-accent-solid text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-accent-ink"
-                    >
-                        Seçkin Yayıncılık <ExternalLink size={14} />
-                    </a>
                 </section>
 
                 <section className="mb-10">

@@ -13,6 +13,8 @@ import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 
 const photoPath = PROFILE.photo
 const photoAbs = `${SITE_URL}${photoPath}`
+const booksImagePath = PROFILE.booksShowcaseImage
+const booksImageAbs = `${SITE_URL}${booksImagePath}`
 
 export const metadata: Metadata = {
     title: 'Avukat Fethi Güzel | Erciş, Van · Özel Hukuk · e-Duruşma',
@@ -37,7 +39,7 @@ export default function AvukatFethiGuzelPage() {
         '@type': 'LegalService',
         '@id': `${SITE_URL}/#organization`,
         name: `${YAZAR.ad} Hukuk Bürosu`,
-        image: photoAbs,
+        image: [photoAbs, booksImageAbs],
         logo: `${SITE_URL}/icon-512.png`,
         url: `${SITE_URL}/avukat-fethi-guzel`,
         email: PROFILE.email,
@@ -69,17 +71,34 @@ export default function AvukatFethiGuzelPage() {
 
     const bookLd = ESERLER.map(kitapLd)
 
-    const imageLd = {
-        '@context': 'https://schema.org',
-        '@type': 'ImageObject',
-        contentUrl: photoAbs,
-        url: photoAbs,
-        name: 'Av. Fethi Güzel portresi',
-        description:
-            'Avukat Fethi Güzel portresi. Özel hukuk doktora çalışmaları, e-duruşma yazarı.',
-        creditText: YAZAR.ad,
-        creator: yazarRef(),
-    }
+    const imageLd = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'ImageObject',
+            contentUrl: photoAbs,
+            url: photoAbs,
+            width: 900,
+            height: 900,
+            name: `${YAZAR.ad} portresi`,
+            caption: `${YAZAR.ad} — avukat, Erciş / Van`,
+            description: `${YAZAR.ad} portresi. Erciş / Van, özel hukuk doktora çalışmaları, yayımlanmış eserler.`,
+            creditText: YAZAR.ad,
+            creator: yazarRef(),
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'ImageObject',
+            contentUrl: booksImageAbs,
+            url: booksImageAbs,
+            width: 1200,
+            height: 1200,
+            name: `${YAZAR.ad} yayımlanmış hukuk kitapları`,
+            caption: `${YAZAR.ad} — yayımlanmış kitaplar`,
+            description: `${YAZAR.ad} tarafından yayımlanmış hukuk kitapları.`,
+            creditText: YAZAR.ad,
+            creator: yazarRef(),
+        },
+    ]
 
     return (
         <div className="bg-cream min-h-screen">
@@ -95,26 +114,45 @@ export default function AvukatFethiGuzelPage() {
                     ]}
                 />
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                    <figure className="lg:col-span-5">
-                        <div className="relative aspect-square rounded-[2rem] overflow-hidden border border-charcoal/10 shadow-lift bg-charcoal/5">
-                            <Image
-                                src={photoPath}
-                                alt="Av. Fethi Güzel — avukat, Erciş / Van"
-                                title="Avukat Fethi Güzel | Özel hukuk · Erciş, Van"
-                                width={640}
-                                height={640}
-                                priority
-                                className="object-cover w-full h-full"
-                                sizes="(max-width: 1024px) 100vw, 40vw"
-                            />
-                        </div>
-                        <figcaption className="mt-4 text-center text-sm text-ink-muted">
-                            <strong className="text-charcoal">{YAZAR.ad}</strong>
-                            <span className="block mt-1 text-xs">
-                                Avukat · Erciş / Van · özel hukuk doktora çalışmaları
-                            </span>
-                        </figcaption>
-                    </figure>
+                    <div className="lg:col-span-5 space-y-6">
+                        <figure>
+                            <div className="rounded-[2rem] overflow-hidden border border-charcoal/10 shadow-lift bg-charcoal/5">
+                                <Image
+                                    src={photoPath}
+                                    alt={`${YAZAR.ad} — avukat, Erciş / Van`}
+                                    title={`${YAZAR.ad} | Özel hukuk · Erciş, Van`}
+                                    width={900}
+                                    height={900}
+                                    priority
+                                    className="w-full h-auto block"
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                />
+                            </div>
+                            <figcaption className="mt-4 text-center text-sm text-ink-muted">
+                                <strong className="text-charcoal">{YAZAR.ad}</strong>
+                                <span className="block mt-1 text-xs">
+                                    Avukat · Erciş / Van · özel hukuk doktora çalışmaları
+                                </span>
+                            </figcaption>
+                        </figure>
+
+                        <figure>
+                            <div className="rounded-[2rem] overflow-hidden border border-charcoal/10 shadow-lift bg-[#111226]">
+                                <Image
+                                    src={booksImagePath}
+                                    alt={`${YAZAR.ad} — yayımlanmış hukuk kitapları`}
+                                    title={`${YAZAR.ad} | Yayımlanmış Eserler`}
+                                    width={1200}
+                                    height={1200}
+                                    className="w-full h-auto block"
+                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                />
+                            </div>
+                            <figcaption className="mt-3 text-center text-xs text-ink-muted">
+                                {YAZAR.ad} — yayımlanmış hukuk eserleri
+                            </figcaption>
+                        </figure>
+                    </div>
 
                     <div className="lg:col-span-7">
                         <p className="text-accent-ink font-mono text-[10px] tracking-[0.22em] uppercase mb-3">
@@ -237,20 +275,34 @@ export default function AvukatFethiGuzelPage() {
                         </div>
 
                         <div className="bg-white border border-charcoal/[0.08] rounded-2xl p-5 sm:p-6">
-                            <h2 className="font-heading font-bold text-charcoal mb-3 text-lg">Yayımlanmış eserler</h2>
-                            {ESERLER.map((k) => (
-                                <div key={k.url} className="mb-4 last:mb-0">
-                                    <p className="text-charcoal/70 text-sm leading-relaxed mb-1">{k.title}</p>
-                                    <a
-                                        href={k.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-accent-ink text-sm font-bold hover:underline"
-                                    >
-                                        {k.publisher} <ExternalLink size={14} />
-                                    </a>
-                                </div>
-                            ))}
+                            <h2 className="font-heading font-bold text-charcoal mb-4 text-lg">Yayımlanmış eserler</h2>
+                            <div className="space-y-5">
+                                {[...ESERLER].reverse().map((k) => (
+                                    <div key={k.url} className="flex flex-col sm:flex-row gap-4 items-start">
+                                        <div className="w-28 sm:w-24 shrink-0 rounded-xl overflow-hidden border border-charcoal/10 bg-white shadow-sm">
+                                            <Image
+                                                src={k.image}
+                                                alt={`${k.title} — ${YAZAR.ad}`}
+                                                width={k.imageWidth}
+                                                height={k.imageHeight}
+                                                className="w-full h-auto block"
+                                                sizes="112px"
+                                            />
+                                        </div>
+                                        <div>
+                                            <p className="text-charcoal/80 text-sm font-semibold leading-relaxed mb-1">{k.title}</p>
+                                            <a
+                                                href={k.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 text-accent-ink text-sm font-bold hover:underline"
+                                            >
+                                                {k.publisher} <ExternalLink size={14} />
+                                            </a>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

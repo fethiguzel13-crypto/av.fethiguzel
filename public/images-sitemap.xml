@@ -2,11 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://www.avfethiguzel.com/</loc>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
+      <image:title>Av. Fethi Güzel — Erciş, Van</image:title>
+      <image:caption>Av. Fethi Güzel — Erciş / Van avukatlık bürosu ve hukuk portalı kurucusu</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-kitaplari.jpg</image:loc>
+      <image:title>Av. Fethi Güzel hukuk kitapları</image:title>
+      <image:caption>Av. Fethi Güzel — Medeni Usul Hukukunda e-Duruşma ve Arsa Payı Karşılığı İnşaat Sözleşmesi kitapları</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-og.jpg</image:loc>
+      <image:title>Av. Fethi Güzel Hukuk Portalı</image:title>
+      <image:caption>Av. Fethi Güzel — Erciş, Van; mevzuat, şerh ve yayımlanmış eserler</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.avfethiguzel.com/avukat-fethi-guzel</loc>
     <image:image>
       <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
       <image:title>Av. Fethi Güzel portresi</image:title>
-      <image:caption>Av. Fethi Güzel — özel hukuk, Erciş / Van</image:caption>
+      <image:caption>Av. Fethi Güzel — Erciş, Van · özel hukuk doktora çalışmaları ve yayımlanmış eserler</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-kitaplari.jpg</image:loc>
+      <image:title>Av. Fethi Güzel yayımlanmış kitapları</image:title>
+      <image:caption>Av. Fethi Güzel — e-Duruşma ve Arsa Payı Karşılığı İnşaat Sözleşmesi kitapları</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/fethi-guzel-e-durusma-kitabi.jpg</image:loc>
+      <image:title>Medeni Usul Hukukunda Ses ve Görüntünün Nakledilmesi Yoluyla Duruşma İcrası (e-Duruşma) — Fethi Güzel</image:title>
+      <image:caption>Av. Fethi Güzel — e-Duruşma kitabı kapağı</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/fethi-guzel-arsa-payi-karsiligi-insaat-kitabi.jpg</image:loc>
+      <image:title>Arsa Payı Karşılığı İnşaat Sözleşmesinde Üçüncü Kişilerin Ayni Hak İktisabı — Av. Fethi Güzel</image:title>
+      <image:caption>Av. Fethi Güzel — Arsa Payı Karşılığı İnşaat Sözleşmesi kitabı kapağı (Filiz Kitabevi)</image:caption>
     </image:image>
   </url>
   <url>
@@ -14,23 +47,46 @@
     <image:image>
       <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
       <image:title>Av. Fethi Güzel — Erciş, Van bürosu</image:title>
-      <image:caption>Av. Fethi Güzel — Erciş, Van büro bilgileri</image:caption>
+      <image:caption>Av. Fethi Güzel — Van ili Erciş ilçesi büro adresi ve iletişim bilgileri</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-kitaplari.jpg</image:loc>
+      <image:title>Av. Fethi Güzel — Erciş, Van · yayımlanmış kitaplar</image:title>
+      <image:caption>Av. Fethi Güzel tarafından yayımlanmış hukuk eserleri</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://www.avfethiguzel.com/</loc>
+    <loc>https://www.avfethiguzel.com/eserlerim</loc>
     <image:image>
-      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-og.jpg</image:loc>
-      <image:title>Av. Fethi Güzel Hukuk Portalı</image:title>
-      <image:caption>Av. Fethi Güzel — mevzuat ve akademik şerh</image:caption>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-kitaplari.jpg</image:loc>
+      <image:title>Av. Fethi Güzel — Eserlerim ve Yayınlar</image:title>
+      <image:caption>Av. Fethi Güzel hukuk kitapları: e-Duruşma ve Arsa Payı Karşılığı İnşaat Sözleşmesi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/fethi-guzel-arsa-payi-karsiligi-insaat-kitabi.jpg</image:loc>
+      <image:title>Arsa Payı Karşılığı İnşaat Sözleşmesinde Üçüncü Kişilerin Ayni Hak İktisabı — Av. Fethi Güzel</image:title>
+      <image:caption>16.05.2025 tarihli İçtihadı Birleştirme Kararı ışığında teori ve uygulama — Filiz Kitabevi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/fethi-guzel-e-durusma-kitabi.jpg</image:loc>
+      <image:title>Medeni Usul Hukukunda Ses ve Görüntünün Nakledilmesi Yoluyla Duruşma İcrası (e-Duruşma) — Fethi Güzel</image:title>
+      <image:caption>Medeni usul hukukunda e-duruşma monografisi — Fethi Güzel</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.avfethiguzel.com/e-durusma</loc>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/fethi-guzel-e-durusma-kitabi.jpg</image:loc>
+      <image:title>e-Duruşma Kitabı — Av. Fethi Güzel</image:title>
+      <image:caption>Medeni Usul Hukukunda Ses ve Görüntünün Nakledilmesi Yoluyla Duruşma İcrası (e-Duruşma)</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.avfethiguzel.com/akademik-profil</loc>
     <image:image>
-      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-square.jpg</image:loc>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
       <image:title>Av. Fethi Güzel akademik profil</image:title>
-      <image:caption>Özel hukuk doktora çalışmaları ve yayınlar</image:caption>
+      <image:caption>Özel hukuk doktora çalışmaları ve yayımlanmış eserler — Av. Fethi Güzel</image:caption>
     </image:image>
   </url>
 </urlset>

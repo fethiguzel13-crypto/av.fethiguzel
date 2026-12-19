@@ -32,9 +32,9 @@ export default function About({ serh, kitap }: { serh: string; kitap: string }) 
           trigger: containerRef.current,
           start: "top 60%",
         },
-        scale: 1.1,
+        y: 24,
         opacity: 0,
-        duration: 2,
+        duration: 1.2,
         ease: "power2.out"
       });
     });
@@ -44,25 +44,40 @@ export default function About({ serh, kitap }: { serh: string; kitap: string }) 
     <section id="manifesto" className="relative py-20 sm:py-28 md:py-32 px-5 sm:px-6 bg-charcoal overflow-hidden" ref={containerRef}>
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 sm:gap-16 lg:gap-20">
 
-        <div className="w-full lg:w-1/2 relative group">
-          <div className="absolute -inset-4 bg-accent/20 rounded-[3rem] blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:rounded-[3rem] border border-cream/10 shadow-2xl">
-            <img
-              ref={imageRef}
-              src="/images/av-fethi-guzel.jpg"
-              alt="Av. Fethi Güzel — avukat, Erciş / Van"
-              width={800}
-              height={1000}
-              loading="lazy"
-              className="w-full h-full object-cover object-center scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent" />
-            <div className="absolute bottom-8 sm:bottom-10 left-6 sm:left-10">
-              <span className="text-accent-light font-mono text-[10px] tracking-[0.3em] uppercase block mb-2">Kurucu</span>
-              <h3 className="text-cream text-2xl sm:text-3xl font-heading font-bold">Av. Fethi Güzel</h3>
-              <p className="text-cream/50 text-xs mt-1 tracking-wide">Avukat · Erciş / Van</p>
+        <div className="w-full lg:w-1/2 space-y-5">
+          <figure className="relative group" ref={imageRef}>
+            <div className="absolute -inset-4 bg-accent/20 rounded-[3rem] blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700" />
+            <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-cream/10 shadow-2xl bg-charcoal">
+              <img
+                src="/images/av-fethi-guzel.jpg"
+                alt="Av. Fethi Güzel — avukat, Erciş / Van"
+                title="Av. Fethi Güzel — Erciş, Van"
+                width={900}
+                height={900}
+                loading="lazy"
+                className="w-full h-auto block"
+              />
             </div>
-          </div>
+            <figcaption className="mt-4 px-2 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span className="text-accent-light font-mono text-[10px] tracking-[0.3em] uppercase block mb-1">Kurucu</span>
+                <h3 className="text-cream text-xl sm:text-2xl font-heading font-bold">Av. Fethi Güzel</h3>
+              </div>
+              <p className="text-cream/60 text-xs tracking-wide">Avukat · Erciş / Van</p>
+            </figcaption>
+          </figure>
+
+          <figure className="overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] border border-cream/10 shadow-xl bg-[#111226]">
+            <img
+              src="/images/av-fethi-guzel-kitaplari.jpg"
+              alt="Av. Fethi Güzel hukuk kitapları — e-Duruşma ve Arsa Payı Karşılığı İnşaat Sözleşmesi"
+              title="Av. Fethi Güzel — Yayımlanmış Hukuk Kitapları"
+              width={1200}
+              height={1200}
+              loading="lazy"
+              className="w-full h-auto block"
+            />
+          </figure>
         </div>
 
         <div className="w-full lg:w-1/2 space-y-8 sm:space-y-10">

@@ -60,6 +60,7 @@ export const PROFILE = {
             'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sETSA+Et+Lokantas%C4%B1+Zenginler+%C4%B0%C5%9F+Han%C4%B1+Erci%C5%9F!3m1!1str!5m1!1str',
     },
     photo: '/images/av-fethi-guzel.jpg',
+    booksShowcaseImage: '/images/av-fethi-guzel-kitaplari.jpg',
     ogImage: '/images/av-fethi-guzel-og.jpg',
     social: {
         instagram: {
@@ -92,6 +93,9 @@ export const PROFILE = {
             shortTitle: 'e-duruşma',
             publisher: 'Seçkin Yayıncılık',
             url: 'https://www.seckin.com.tr/kitap/614840900',
+            image: '/images/fethi-guzel-e-durusma-kitabi.jpg',
+            imageWidth: 505,
+            imageHeight: 722,
             summary:
                 'Medeni usul hukukunda e-duruşma kurumunu teorik ve pratik boyutlarıyla ele alan monografik eser. Seçkin Yayıncılık ve hukuk kitabevlerinde.',
             satis: [
@@ -110,6 +114,9 @@ export const PROFILE = {
             isbn: '9786255007162',
             numberOfPages: 430,
             url: 'https://www.filizkitabevi.com/arsa-payi-karsiligi-insaat-sozlesmesinde-ucuncu-kisilerin-ayni-hak-iktisabi',
+            image: '/images/fethi-guzel-arsa-payi-karsiligi-insaat-kitabi.jpg',
+            imageWidth: 583,
+            imageHeight: 836,
             summary:
                 'Arsa payı karşılığı inşaat sözleşmesinde üçüncü kişilerin ayni hak iktisabını 16.05.2025 tarihli içtihadı birleştirme kararı ışığında teori ve uygulama yönünden inceleyen monografi. Sözleşme ve devir, üçüncü kişinin korunması, uygulama sorunları ve usul hukuku bölümlerinden oluşur; dilekçe örnekleri ve kontrol listeleri içerir. 1. baskı, Eylül 2026, 430 sayfa.',
             satis: [

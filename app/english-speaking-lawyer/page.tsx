@@ -66,13 +66,14 @@ export default function EnglishLawyerPage() {
                     private and procedural law, and communicates in English at a professional working level.
                 </p>
 
-                <div className="relative w-full max-w-xs aspect-square rounded-2xl overflow-hidden border border-charcoal/10 mb-10">
+                <div className="w-full max-w-sm rounded-2xl overflow-hidden border border-charcoal/10 mb-10 bg-charcoal/5">
                     <Image
                         src={PROFILE.photo}
-                        alt="Av. Fethi Güzel — English-speaking lawyer Turkey"
-                        fill
-                        className="object-cover"
-                        sizes="320px"
+                        alt="Av. Fethi Güzel — Turkish lawyer, Erciş / Van"
+                        width={900}
+                        height={900}
+                        className="w-full h-auto block"
+                        sizes="(max-width: 640px) 100vw, 384px"
                     />
                 </div>
 

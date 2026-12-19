@@ -78,13 +78,14 @@ export default function AkademikProfilPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-8 mb-14 items-start">
-                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border border-charcoal/10 shrink-0">
+                    <div className="w-48 sm:w-56 rounded-2xl overflow-hidden border border-charcoal/10 shrink-0 bg-charcoal/5">
                         <Image
                             src={PROFILE.photo}
-                            alt="Av. Fethi Güzel akademik profil"
-                            width={160}
-                            height={160}
-                            className="object-cover w-full h-full"
+                            alt={`${YAZAR.ad} akademik profil`}
+                            width={900}
+                            height={900}
+                            className="w-full h-auto block"
+                            sizes="(max-width: 640px) 192px, 224px"
                         />
                     </div>
                     <div>
@@ -129,20 +130,32 @@ export default function AkademikProfilPage() {
                         <h2 className="text-xl font-heading font-bold text-charcoal">Yayımlanmış eserler</h2>
                     </div>
                     {[...ESERLER].reverse().map((k) => (
-                        <div key={k.url} className="mb-6">
-                            <h3 className="font-heading font-bold text-charcoal text-lg mb-2">{k.title}</h3>
-                            <p className="text-ink-muted text-sm mb-3">
-                                Yazar: {YAZAR.ad} · {k.publisher}
-                            </p>
-                            <p className="text-charcoal/65 leading-relaxed mb-3">{k.summary}</p>
-                            <a
-                                href={k.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-accent-ink text-sm font-bold hover:underline"
-                            >
-                                {k.publisher} <ExternalLink size={14} />
-                            </a>
+                        <div key={k.url} className="mb-6 flex flex-col sm:flex-row gap-5 items-start">
+                            <div className="w-32 sm:w-36 shrink-0 rounded-xl overflow-hidden border border-charcoal/10 bg-white shadow-sm">
+                                <Image
+                                    src={k.image}
+                                    alt={`${k.title} — ${YAZAR.ad}`}
+                                    width={k.imageWidth}
+                                    height={k.imageHeight}
+                                    className="w-full h-auto block"
+                                    sizes="144px"
+                                />
+                            </div>
+                            <div className="flex-1">
+                                <h3 className="font-heading font-bold text-charcoal text-lg mb-2">{k.title}</h3>
+                                <p className="text-ink-muted text-sm mb-3">
+                                    Yazar: {YAZAR.ad} · {k.publisher}
+                                </p>
+                                <p className="text-charcoal/65 leading-relaxed mb-3">{k.summary}</p>
+                                <a
+                                    href={k.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-accent-ink text-sm font-bold hover:underline"
+                                >
+                                    {k.publisher} <ExternalLink size={14} />
+                                </a>
+                            </div>
                         </div>
                     ))}
                     <div className="flex flex-wrap gap-3">

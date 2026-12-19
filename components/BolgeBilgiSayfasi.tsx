@@ -64,7 +64,7 @@ export default function BolgeBilgiSayfasi({ veri }: { veri: BolgeBilgi }) {
         name: 'Av. Fethi Güzel Hukuk Bürosu',
         url: pageUrl,
         logo: `${SITE_URL}/icon-512.png`,
-        image: `${SITE_URL}${PROFILE.photo}`,
+        image: [`${SITE_URL}${PROFILE.photo}`, `${SITE_URL}${PROFILE.booksShowcaseImage}`],
         email: PROFILE.email,
         telephone: PROFILE.phone.e164,
         address: {
@@ -221,6 +221,34 @@ export default function BolgeBilgiSayfasi({ veri }: { veri: BolgeBilgi }) {
             <h2 id="buro-iletisim-baslik" className="text-lg font-heading font-bold text-charcoal mb-4">
               Büro adresi ve iletişim (Erciş / Van)
             </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <figure className="overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/5">
+                <img
+                  src={PROFILE.photo}
+                  alt={`${PROFILE.name} — Erciş / Van bürosu`}
+                  title={`${PROFILE.name} — Erciş, Van`}
+                  width={900}
+                  height={900}
+                  className="w-full h-auto block"
+                />
+                <figcaption className="px-3 py-2 text-xs text-ink-muted bg-white">
+                  {PROFILE.name} — {PROFILE.office.locality} / {PROFILE.office.region}
+                </figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-2xl border border-charcoal/10 bg-[#111226]">
+                <img
+                  src={PROFILE.booksShowcaseImage}
+                  alt={`${PROFILE.name} yayımlanmış hukuk kitapları`}
+                  title={`${PROFILE.name} — Yayımlanmış Hukuk Kitapları`}
+                  width={1200}
+                  height={1200}
+                  className="w-full h-auto block"
+                />
+                <figcaption className="px-3 py-2 text-xs text-ink-muted bg-white">
+                  {PROFILE.name} — yayımlanmış hukuk eserleri
+                </figcaption>
+              </figure>
+            </div>
             <p className="text-sm font-semibold text-charcoal mb-3">
               {PROFILE.name} — {PROFILE.jobTitle}
             </p>

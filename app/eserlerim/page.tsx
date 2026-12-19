@@ -1,10 +1,12 @@
 import { jsonLdHtml } from "@/lib/json-ld";
+import Image from 'next/image';
 import Link from "@/components/SiteLink";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
 import { ShoppingCart, ArrowRight } from 'lucide-react';
-import { YAZAR, ESERLER, kitapLd } from '@/lib/yazar';
+import { PROFILE, SITE_URL } from '@/lib/profile';
+import { YAZAR, ESERLER, kitapLd, yazarRef } from '@/lib/yazar';
 import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 
 export default function EserlerimPage() {
@@ -15,15 +17,30 @@ export default function EserlerimPage() {
     kisaAd: k.shortTitle,
     desc: k.summary,
     isbn: 'isbn' in k ? k.isbn : null,
+    image: k.image,
+    imageWidth: k.imageWidth,
+    imageHeight: k.imageHeight,
     links: k.satis.map((s) => ({ name: s.ad, url: s.url })),
   }));
 
   const bookLd = ESERLER.map(kitapLd);
+  const showcaseImageLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    url: `${SITE_URL}${PROFILE.booksShowcaseImage}`,
+    contentUrl: `${SITE_URL}${PROFILE.booksShowcaseImage}`,
+    width: 1200,
+    height: 1200,
+    name: `${YAZAR.ad} — yayımlanmış hukuk kitapları`,
+    caption: `${YAZAR.ad} yayımlanmış eserleri`,
+    creator: yazarRef(),
+  };
 
   return (
     <div className="bg-cream min-h-screen">
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(bookLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(showcaseImageLd) }} />
 
       <main id="main-content" className="pt-40 pb-20 px-6 max-w-7xl mx-auto">
         <Kirinti
@@ -49,34 +66,46 @@ export default function EserlerimPage() {
           </p>
         </header>
 
-        {books.map((book, index) => (
-          <section key={index} className="flex flex-col lg:flex-row gap-20 items-center mb-32">
-            <div className="w-full lg:w-1/2 flex justify-center">
-              {/* Kapak taslağı yandaki h3 başlığının görsel tekrarıdır; başlık sırasına girmez, 320 px ekranda taşmaz (G25). */}
-              <div className="relative group w-full max-w-[320px]" aria-hidden="true">
-                {/* Book Shadow/Glow */}
-                <div className="absolute -inset-4 bg-accent/20 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <figure className="max-w-xl mx-auto mb-16 sm:mb-24">
+          <div className="overflow-hidden rounded-[2rem] border border-charcoal/10 shadow-xl bg-[#111226]">
+            <Image
+              src={PROFILE.booksShowcaseImage}
+              alt={`${YAZAR.ad} — yayımlanmış hukuk kitapları`}
+              title={`${YAZAR.ad} — Yayımlanmış Hukuk Kitapları`}
+              width={1200}
+              height={1200}
+              priority
+              className="w-full h-auto block"
+              sizes="(max-width: 768px) 100vw, 576px"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-xs text-ink-muted">
+            {YAZAR.ad} — yayımlanmış hukuk kitapları
+          </figcaption>
+        </figure>
 
-                {/* Book Mockup */}
-                <div className="relative w-full aspect-[2/3] bg-charcoal rounded-r-2xl shadow-[20px_20px_60px_rgba(0,0,0,0.3)] overflow-hidden border-y border-r border-cream/10">
-                  <div className="absolute left-0 top-0 bottom-0 w-4 bg-black/40 z-10"></div>
-                  <div className="absolute inset-0 p-12 flex flex-col justify-between text-center">
-                    <div className="space-y-4">
-                      <div className="w-12 h-1 bg-accent-solid mx-auto"></div>
-                      <p className="text-accent font-heading text-3xl font-bold leading-tight">{book.kisaAd}</p>
-                    </div>
-                    <p className="text-cream/55 text-[10px] font-mono leading-relaxed uppercase tracking-widest">
-                      {book.title.replace(/ Yoluyla.*$/, '')}
-                    </p>
-                    <div className="text-cream/80 font-heading text-sm border-t border-cream/10 pt-4">
-                      {YAZAR.ad.toLocaleUpperCase('tr-TR')}
-                    </div>
-                  </div>
+        {books.map((book, index) => (
+          <section key={index} className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center mb-24 sm:mb-32">
+            <div className="w-full lg:w-5/12 flex justify-center">
+              <figure className="w-full max-w-[360px]">
+                <div className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-xl">
+                  <Image
+                    src={book.image}
+                    alt={`${book.title} — ${YAZAR.ad}`}
+                    title={`${book.title} (${YAZAR.ad})`}
+                    width={book.imageWidth}
+                    height={book.imageHeight}
+                    className="w-full h-auto block"
+                    sizes="(max-width: 1024px) 90vw, 360px"
+                  />
                 </div>
-              </div>
+                <figcaption className="mt-3 text-center text-xs text-ink-muted">
+                  {book.kisaAd} · {YAZAR.ad}
+                </figcaption>
+              </figure>
             </div>
 
-            <div className="w-full lg:w-1/2">
+            <div className="w-full lg:w-7/12">
               <h2 className="text-3xl md:text-5xl font-heading font-bold text-charcoal mb-6 leading-tight">
                 {book.title}
               </h2>
