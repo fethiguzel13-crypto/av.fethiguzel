@@ -97,7 +97,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const { BOLGELER } = await import('@/lib/profile');
+  // TBB Reklam Yasağı Yönetmeliği m.7/1-e uyumu: yalnız profil ve Erciş büro sayfası (/buro) haritadadır;
+  // diğer 11 `*-avukat` sayfası ve /hizmet-bolgeleri noindex olduğu için site haritasına alınmaz.
   const ilceRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/avukat-fethi-guzel`,
@@ -106,17 +107,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/hizmet-bolgeleri`,
+      url: `${baseUrl}/buro`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      priority: 0.95,
     },
-    ...BOLGELER.map((b) => ({
-      url: `${baseUrl}/${b.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: b.merkezOfis ? 0.92 : 0.72,
-    })),
   ];
 
   // Eski alan sayfaları (`/medeni-hukuk` ve alt alanları) /mevzuat/<kanun>'a 308 ile gider, haritada yer almaz (G25 adım 4).

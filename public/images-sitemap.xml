@@ -4,9 +4,17 @@
   <url>
     <loc>https://www.avfethiguzel.com/avukat-fethi-guzel</loc>
     <image:image>
-      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel-van-ercis-avukat.jpg</image:loc>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
       <image:title>Av. Fethi Güzel portresi</image:title>
-      <image:caption>Avukat Fethi Güzel — özel hukuk, e-duruşma yazarı</image:caption>
+      <image:caption>Av. Fethi Güzel — özel hukuk, Erciş / Van</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.avfethiguzel.com/buro</loc>
+    <image:image>
+      <image:loc>https://www.avfethiguzel.com/images/av-fethi-guzel.jpg</image:loc>
+      <image:title>Av. Fethi Güzel — Erciş, Van bürosu</image:title>
+      <image:caption>Av. Fethi Güzel — Erciş, Van büro bilgileri</image:caption>
     </image:image>
   </url>
   <url>

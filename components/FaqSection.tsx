@@ -23,8 +23,8 @@ export const HOME_FAQS = [
         a: 'Hayır. Kıdem, faiz, miras payı, vekâlet ücreti ve benzeri araçlar bilgilendirme amaçlıdır; güncel mevzuata dayanır ancak somut dosyada mahkeme kararı, sözleşme ve delil durumuna göre sonuç değişebilir. Kesin değerlendirme için danışmanlık alınmalıdır.',
     },
     {
-        q: 'Av. Fethi Güzel hangi bölgelerde hizmet veriyor?',
-        a: 'Ofis Erciş / Van’dadır. Van, Erciş, Çaldıran, Özalp, Muradiye, Patnos, Ağrı; Bitlis hattında Tatvan, Bitlis, Adilcevaz, Ahlat; uzaktan ön değerlendirme ile Ankara bağlantılı dosyalar için bilgilendirme sayfaları vardır. Ayrıntı: hizmet-bolgeleri sayfası.',
+        q: 'Büro nerede bulunuyor?',
+        a: 'Av. Fethi Güzel’in avukatlık bürosu Van ili Erciş ilçesinde, Van Yolu Mahallesi Karayusuf Bey Bulvarı Zenginler İş Hanı Kat 5 Daire 33 adresindedir. Adres, çalışma saatleri ve ulaşım bilgileri /buro sayfasında yer alır.',
     },
     {
         q: 'Akademik unvan, kitap ve dil bilgisi nedir?',
@@ -35,8 +35,8 @@ export const HOME_FAQS = [
         a: 'Günlük içtihat bölümü Yargıtay, Anayasa Mahkemesi ve Resmî Gazete kaynaklarından taranan gelişmeleri derler. Ana sayfa ve /icthat sayfasından en güncel özetlere ulaşabilirsiniz.',
     },
     {
-        q: 'Danışmanlık veya randevu nasıl alınır?',
-        a: 'Sayfanın altındaki iletişim bölümünden ofis adresine ve e-posta adresine ulaşabilirsiniz. Talebinizi e-posta ile iletebilir; yüz yüze görüşme için Erciş ofisini ziyaret edebilirsiniz. Reklam yasağına uygun, bilgilendirme odaklı iletişim tercih edilir.',
+        q: 'İletişim ve büro bilgilerine nasıl ulaşılır?',
+        a: 'Sayfanın altındaki iletişim bölümünden, /buro ve /avukat-fethi-guzel sayfalarından büro adresine, telefon numarasına, e-posta adresine ve çalışma saatlerine ulaşabilirsiniz.',
     },
     {
         q: 'İçerik ücretsiz mi? Kayıt zorunlu mu?',

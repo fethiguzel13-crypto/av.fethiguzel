@@ -49,8 +49,8 @@ export default function About({ serh, kitap }: { serh: string; kitap: string }) 
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:rounded-[3rem] border border-cream/10 shadow-2xl">
             <img
               ref={imageRef}
-              src="/images/av-fethi-guzel-van-ercis-avukat.jpg"
-              alt="Av. Fethi Güzel — avukat, arabulucu, hukuk portalı kurucusu"
+              src="/images/av-fethi-guzel.jpg"
+              alt="Av. Fethi Güzel — avukat, Erciş / Van"
               width={800}
               height={1000}
               loading="lazy"
@@ -60,7 +60,7 @@ export default function About({ serh, kitap }: { serh: string; kitap: string }) 
             <div className="absolute bottom-8 sm:bottom-10 left-6 sm:left-10">
               <span className="text-accent-light font-mono text-[10px] tracking-[0.3em] uppercase block mb-2">Kurucu</span>
               <h3 className="text-cream text-2xl sm:text-3xl font-heading font-bold">Av. Fethi Güzel</h3>
-              <p className="text-cream/50 text-xs mt-1 tracking-wide">Avukat &amp; Arabulucu · Erciş / Van</p>
+              <p className="text-cream/50 text-xs mt-1 tracking-wide">Avukat · Erciş / Van</p>
             </div>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function About({ serh, kitap }: { serh: string; kitap: string }) 
           </div>
 
           <p className="philo-text text-cream/65 text-base sm:text-lg md:text-xl font-sans leading-relaxed">
-            Avukatlık; mevzuata hâkimiyet, güncel içtihat takibi ve somut olayın çok yönlü incelenmesini gerektirir. Av. Fethi Güzel, özel hukuk alanında doktora çalışmaları yürüten bir avukat ve arabulucu olarak Van, Erciş ve çevre bölgelerde dava vekilliği ile önleyici danışmanlık sunar.
+            Avukatlık; mevzuata hâkimiyet, güncel içtihat takibi ve somut olayın çok yönlü incelenmesini gerektirir. Av. Fethi Güzel, özel hukuk alanında doktora çalışmaları yürüten bir avukat olarak Erciş / Van’daki bürosunda dava vekilliği, arabuluculuk ve hukuki danışmanlık faaliyetlerini yürütür.
           </p>
           {/*
             Yazar ve eserler (G16): Bu liste eskiden üç yerde yazılıydı (TrustBar başlığı, CredentialsStrip, buradaki

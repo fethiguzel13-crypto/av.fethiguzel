@@ -87,7 +87,7 @@ export default function Hero({ sayilar }: { sayilar: HeroSayilari }) {
               />
               <span className="text-left pr-1">
                 <span className="block text-cream text-sm font-bold leading-tight">Av. Fethi Güzel</span>
-                <span className="block text-cream/50 text-[10px] uppercase tracking-wider">Avukat · arabulucu</span>
+                <span className="block text-cream/50 text-[10px] uppercase tracking-wider">Avukat · Erciş / Van</span>
               </span>
             </Link>
             <Link

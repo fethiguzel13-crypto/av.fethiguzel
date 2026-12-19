@@ -7,7 +7,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Kirinti from '@/components/Kirinti';
 import { Scale, MapPin, BookOpen, Gavel, Mail, Phone, GraduationCap, Globe2, ExternalLink } from 'lucide-react'
-import { PROFILE, BOLGELER, SITE_URL, SOCIAL_SAME_AS } from '@/lib/profile'
+import { PROFILE, SITE_URL, SOCIAL_SAME_AS } from '@/lib/profile'
 import { YAZAR, ESERLER, kitapLd, yazarRef } from '@/lib/yazar';
 import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 
@@ -15,9 +15,9 @@ const photoPath = PROFILE.photo
 const photoAbs = `${SITE_URL}${photoPath}`
 
 export const metadata: Metadata = {
-    title: 'Avukat Fethi Güzel | Erciş / Van · Özel Hukuk · e-Duruşma',
+    title: 'Avukat Fethi Güzel | Erciş, Van · Özel Hukuk · e-Duruşma',
     description:
-        'Av. Fethi Güzel — Van ili Erciş ilçesinde avukat ve arabulucu. Özel hukuk doktora çalışmaları, yayımlanmış e-duruşma kitabı, iyi düzeyde İngilizce. Mevzuat şerhi, dava vekilliği, arabuluculuk.',
+        'Av. Fethi Güzel — Van ili Erciş ilçesinde avukat. Özel hukuk doktora çalışmaları, yayımlanmış monografiler, iyi düzeyde İngilizce. Dava vekilliği, arabuluculuk ve mevzuat şerhi.',
     alternates: { canonical: `${SITE_URL}/avukat-fethi-guzel` },
     // Portre JSON-LD Person'da kalır; paylaşımda 1200×630 yazar kartı (G20). Kare portre büyük kartta kırpılıyordu.
     ...paylasimMeta({
@@ -31,37 +31,39 @@ export const metadata: Metadata = {
 }
 
 export default function AvukatFethiGuzelPage() {
-    const personLd = {
+    /* TBB m.7/1-d izinli büro bilgisi — yalnız Erciş bürosu; çok şehirli areaServed ve OfferCatalog içermez. */
+    const officeLd = {
         '@context': 'https://schema.org',
-        '@type': 'Attorney',
-        name: YAZAR.ad,
-        alternateName: [...PROFILE.alternateNames],
+        '@type': 'LegalService',
+        '@id': `${SITE_URL}/#organization`,
+        name: `${YAZAR.ad} Hukuk Bürosu`,
         image: photoAbs,
+        logo: `${SITE_URL}/icon-512.png`,
         url: `${SITE_URL}/avukat-fethi-guzel`,
-        jobTitle: PROFILE.jobTitle,
-        description:
-            'Van ve Erciş merkezli avukat; özel hukuk doktora çalışmaları; e-duruşma monografisi yazarı; iyi düzeyde İngilizce.',
         email: PROFILE.email,
         telephone: PROFILE.phone.e164,
-        knowsLanguage: ['tr', 'en'],
         address: {
             '@type': 'PostalAddress',
             streetAddress: PROFILE.office.street,
             addressLocality: PROFILE.office.locality,
             addressRegion: PROFILE.office.region,
             postalCode: PROFILE.office.postalCode,
-            addressCountry: 'TR',
+            addressCountry: PROFILE.office.country,
         },
-        areaServed: BOLGELER.map((b) => ({
-            '@type': 'City',
-            name: b.ilce,
-        })),
-        knowsAbout: [
-            ...PROFILE.academic.fields,
-            'Arabuluculuk',
-            'e-duruşma',
-            ...PROFILE.practiceAreas,
-        ],
+        geo: {
+            '@type': 'GeoCoordinates',
+            latitude: PROFILE.office.latitude,
+            longitude: PROFILE.office.longitude,
+        },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${PROFILE.office.mapQuery}`,
+        openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '18:00',
+        },
+        founder: yazarRef(),
+        employee: yazarRef(),
         sameAs: [...SOCIAL_SAME_AS],
     }
 
@@ -82,7 +84,7 @@ export default function AvukatFethiGuzelPage() {
     return (
         <div className="bg-cream min-h-screen">
             <Navbar />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(personLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(officeLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(bookLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(imageLd) }} />
 
@@ -97,8 +99,8 @@ export default function AvukatFethiGuzelPage() {
                         <div className="relative aspect-square rounded-[2rem] overflow-hidden border border-charcoal/10 shadow-lift bg-charcoal/5">
                             <Image
                                 src={photoPath}
-                                alt="Av. Fethi Güzel — avukat, arabulucu, e-duruşma yazarı"
-                                title="Avukat Fethi Güzel | Özel hukuk · Van Erciş"
+                                alt="Av. Fethi Güzel — avukat, Erciş / Van"
+                                title="Avukat Fethi Güzel | Özel hukuk · Erciş, Van"
                                 width={640}
                                 height={640}
                                 priority
@@ -109,7 +111,7 @@ export default function AvukatFethiGuzelPage() {
                         <figcaption className="mt-4 text-center text-sm text-ink-muted">
                             <strong className="text-charcoal">{YAZAR.ad}</strong>
                             <span className="block mt-1 text-xs">
-                                Avukat & arabulucu · özel hukuk doktora çalışmaları · e-duruşma yazarı
+                                Avukat · Erciş / Van · özel hukuk doktora çalışmaları
                             </span>
                         </figcaption>
                     </figure>
@@ -122,8 +124,8 @@ export default function AvukatFethiGuzelPage() {
                             Av. Fethi Güzel
                         </h1>
                         <p className="text-lg text-charcoal/70 leading-relaxed mb-6 max-w-2xl">
-                            Van ve Erciş merkezli avukat ve arabulucu. Özel hukuk alanında doktora çalışmaları
-                            yürütmekte; medeni usul hukukunda yayımlanmış e-duruşma monografisinin yazarıdır.
+                            Van ili Erciş ilçesinde faaliyet gösteren avukat. Özel hukuk alanında doktora çalışmaları
+                            yürütmekte; medeni usul ve borçlar hukuku alanlarında yayımlanmış monografilerin yazarıdır.
                             İyi düzeyde İngilizce konuşur ve yazar. Dijital mevzuat ve akademik şerh arşivinin
                             kurucusudur.
                         </p>
@@ -152,8 +154,7 @@ export default function AvukatFethiGuzelPage() {
                             <li className="flex gap-3">
                                 <Gavel className="text-accent shrink-0 mt-0.5" size={18} />
                                 <span>
-                                    Ceza, aile, miras, iş, borçlar, ticaret, icra ve idare hukuku alanlarında müvekkil
-                                    temsili
+                                    Ceza, aile, miras, iş, borçlar, ticaret, icra, idare hukuku ve arabuluculuk alanlarında faaliyet
                                 </span>
                             </li>
                             <li className="flex gap-3">
@@ -165,7 +166,11 @@ export default function AvukatFethiGuzelPage() {
                             <li className="flex gap-3">
                                 <MapPin className="text-accent shrink-0 mt-0.5" size={18} />
                                 <span>
-                                    Çalışma odağı Van–Erciş ve çevre; uzaktan Ankara. Mekân denemeleri:{' '}
+                                    Büro: Erciş / Van.{' '}
+                                    <Link href="/buro" className="text-accent-ink font-semibold hover:underline">
+                                        Büro adres ve iletişim bilgileri
+                                    </Link>
+                                    {' · '}
                                     <Link href="/bolge-yazi" className="text-accent-ink font-semibold hover:underline">
                                         bölge yazıları
                                     </Link>
@@ -280,33 +285,23 @@ export default function AvukatFethiGuzelPage() {
 
                 <section className="mt-14 sm:mt-16">
                     <h2 className="text-2xl font-heading font-bold text-charcoal mb-3">
-                        Bölgesel hukuki bilgilendirme
+                        Erciş / Van büro ve yerel bilgilendirme
                     </h2>
-                    <p className="text-ink-muted text-sm mb-6 max-w-2xl">
-                        Yerleşim adıyla ilişkilendirilmiş genel hukuki rehberler — reklam veya
-                        &quot;X avukat&quot; metni değildir; ana sayfada listelenmez, arama ve sitemap
-                        üzerinden keşfedilir.
+                    <p className="text-ink-muted text-sm mb-5 max-w-2xl">
+                        Büro adresi, çalışma saatleri, ulaşım bilgileri ile miras, aile, icra ve taşınmaz hukukuna
+                        dair genel bilgilendirme notları büro sayfasında yer alır.
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                        {BOLGELER.map((b) => (
-                            <Link
-                                key={b.slug}
-                                href={`/${b.slug}`}
-                                className="bg-white border border-charcoal/[0.08] rounded-xl px-4 py-4 text-sm font-semibold text-charcoal hover:border-accent/40 hover:text-accent transition-colors"
-                            >
-                                {b.ilce}
-                                <span className="block text-[11px] font-normal text-ink-muted mt-1">
-                                    bilgilendirme
-                                </span>
-                            </Link>
-                        ))}
-                    </div>
-                    <p className="mt-4 text-xs text-ink-muted">
-                        Tüm vatandaş rehberleri:{' '}
-                        <Link href="/bilgi" className="text-accent-ink font-semibold hover:underline">
-                            /bilgi
+                    <div className="flex flex-wrap gap-3">
+                        <Link href="/buro" className="btn-secondary">
+                            Erciş büro bilgileri
                         </Link>
-                    </p>
+                        <Link href="/bolge-yazi" className="btn-secondary">
+                            Bölge yazıları
+                        </Link>
+                        <Link href="/bilgi" className="btn-secondary">
+                            Vatandaş rehberi
+                        </Link>
+                    </div>
                 </section>
 
                 <section className="mt-14 max-w-3xl">

@@ -60,6 +60,16 @@
       "permanent": true
     },
     {
+      "source": "/ercis-avukat",
+      "destination": "/buro",
+      "permanent": true
+    },
+    {
+      "source": "/images/av-fethi-guzel-van-ercis-avukat.jpg",
+      "destination": "/images/av-fethi-guzel.jpg",
+      "permanent": true
+    },
+    {
       "source": "/ders-notlari",
       "destination": "/",
       "permanent": true

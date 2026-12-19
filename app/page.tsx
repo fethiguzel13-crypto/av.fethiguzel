@@ -18,14 +18,14 @@ const N = siteSayilari();
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Av. Fethi Güzel | Kanun, Şerh, İçtihat',
+    absolute: 'Av. Fethi Güzel — Erciş, Van | Kanun, Şerh, İçtihat',
   },
   description:
-    `Türk hukuku araştırma kütüphanesi: ${tr(N.kanun)} kanun, ${yaklasik(N.madde, 100)} madde metni, akademik şerh, günlük içtihat ve vatandaş rehberi. Av. Fethi Güzel.`,
+    `Av. Fethi Güzel (Erciş, Van) — Türk hukuku araştırma kütüphanesi: ${tr(N.kanun)} kanun, ${yaklasik(N.madde, 100)} madde metni, akademik şerh, günlük içtihat ve vatandaş rehberi.`,
   alternates: { canonical: 'https://www.avfethiguzel.com' },
   ...paylasimMeta({
-    baslik: 'Av. Fethi Güzel | Kanun, Şerh ve İçtihat',
-    aciklama: 'Kanun maddesi, akademik şerh, günlük içtihat ve vatandaş rehberi.',
+    baslik: 'Av. Fethi Güzel — Erciş, Van | Kanun, Şerh ve İçtihat',
+    aciklama: 'Erciş, Van büro bilgileri ile kanun maddesi, akademik şerh, günlük içtihat ve vatandaş rehberi.',
     adres: 'https://www.avfethiguzel.com',
     tur: 'site',
   }),

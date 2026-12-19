@@ -24,7 +24,7 @@ export const SAYFALAR = [
   "/eserlerim",
   "/akademik-profil",
   "/avukat-fethi-guzel",
-  "/ercis-avukat",
+  "/buro",
   "/ara?q=kira",
 ];
 

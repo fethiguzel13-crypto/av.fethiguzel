@@ -16,7 +16,7 @@ const SAYFALAR = {
   '/bilgi/kidem-tazminati-hesaplama': 'bilgi/kidem-tazminati-hesaplama.html',
   '/hesaplama/kidem': 'hesaplama/kidem.html',
   '/kavram/kidem-tazminati': 'kavram/kidem-tazminati.html',
-  '/ercis-avukat': 'ercis-avukat.html',
+  '/buro': 'buro.html',
   '/avukat-fethi-guzel': 'avukat-fethi-guzel.html',
 };
 const PAY = 0.02;

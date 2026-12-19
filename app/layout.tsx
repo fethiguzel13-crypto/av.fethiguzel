@@ -4,7 +4,6 @@ import { Plus_Jakarta_Sans, Outfit, Cormorant_Garamond, IBM_Plex_Mono } from 'ne
 import SkipLink from '@/components/SkipLink'
 import AppNativeChrome from '@/components/AppNativeChrome'
 import GalaxyChrome from '@/components/GalaxyChrome'
-import { PROFILE } from '@/lib/profile'
 import './globals.css'
 import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 import { yazarPersonDugumu } from '@/lib/yazar'
@@ -118,7 +117,6 @@ const websiteSchema = {
   description:
     `Açık erişimli dijital hukuk kütüphanesi: ${yaklasik(N.madde, 100)} kanun maddesi, akademik şerhler, günlük içtihat ve hukuki hesaplama araçları.`,
   publisher: { '@id': `${siteUrl}/#person` },
-  about: { '@id': `${siteUrl}/#organization` },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -129,106 +127,8 @@ const websiteSchema = {
   },
 }
 
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'LegalService',
-  '@id': `${siteUrl}/#organization`,
-  name: 'Av. Fethi Güzel Hukuk Bürosu',
-  url: siteUrl,
-  logo: `${siteUrl}/icon-512.png`,
-  image: `${siteUrl}/images/av-fethi-guzel-van-ercis-avukat.jpg`,
-  description:
-    'Van ili Erciş ilçesinde avukatlık bürosu. Mevzuat bankası, akademik şerhler, günlük içtihat ve hukuki hesaplama araçları sunan dijital hukuk portalı.',
-  email: 'fethiguzel@hotmail.com',
-  telephone: PROFILE.phone.e164,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: PROFILE.office.street,
-    addressLocality: PROFILE.office.locality,
-    addressRegion: PROFILE.office.region,
-    postalCode: PROFILE.office.postalCode,
-    addressCountry: 'TR',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: PROFILE.office.latitude,
-    longitude: PROFILE.office.longitude,
-  },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Van' },
-    { '@type': 'City', name: 'Erciş' },
-    { '@type': 'City', name: 'Çaldıran' },
-    { '@type': 'City', name: 'Özalp' },
-    { '@type': 'City', name: 'Muradiye' },
-    { '@type': 'City', name: 'Patnos' },
-    { '@type': 'City', name: 'Ağrı' },
-  ],
-  knowsAbout: [
-    'Medeni hukuk',
-    'Borçlar hukuku',
-    'Ceza hukuku',
-    'İş hukuku',
-    'Ticaret hukuku',
-    'Arabuluculuk',
-  ],
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${PROFILE.office.mapQuery}`,
-  founder: { '@id': `${siteUrl}/#person` },
-  sameAs: [
-    siteUrl,
-    `${siteUrl}/avukat-fethi-guzel`,
-    `${siteUrl}/ercis-avukat`,
-    `${siteUrl}/akademik-profil`,
-    `${siteUrl}/eserlerim`,
-    'https://www.seckin.com.tr/kitap/614840900',
-    'https://www.instagram.com/av.fethiguzel/',
-    'https://x.com/avfethiguzel',
-    'https://play.google.com/store/apps/details?id=com.avfethiguzel.hukuk',
-  ],
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '09:00',
-    closes: '18:00',
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Dijital hukuk hizmetleri',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Mevzuat ve akademik şerh bankası',
-          url: `${siteUrl}/mevzuat`,
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hukuki hesaplama araçları',
-          url: `${siteUrl}/hesaplama`,
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Günlük içtihat taraması',
-          url: `${siteUrl}/icthat`,
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Avukatlık ve arabuluculuk',
-          url: `${siteUrl}/avukat-fethi-guzel`,
-        },
-      },
-    ],
-  },
-}
+/* Büroya özgü LegalService şeması TBB Reklam Yasağı Yönetmeliği m.7/1-d ve m.7/1-e gereği
+   tüm sayfalara değil yalnız büro (/buro) ve avukat profili (/avukat-fethi-guzel) sayfalarına basılır. */
 
 /** SoftwareApplication helps AI engines and app stores discover calculators as a product */
 const softwareSchema = {
@@ -275,10 +175,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdHtml(orgSchema) }}
         />
         <script
           type="application/ld+json"

@@ -4,7 +4,7 @@ import Link from "@/components/SiteLink";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
-import { BOLGELER, SITE_URL, PROFILE } from '@/lib/profile';
+import { SITE_URL, PROFILE } from '@/lib/profile';
 import { categories } from '@/lib/categories';
 import { HESAPLAMA_ARACLAR } from '@/lib/hesaplama-meta';
 import { KAVRAMLAR } from '@/lib/kavramlar';
@@ -36,6 +36,7 @@ const CORE = [
     { href: '/e-durusma', ad: 'e-Duruşma hub' },
     { href: '/bookmarklet', ad: 'Mevzuat yer imi aracı' },
     { href: '/avukat-fethi-guzel', ad: 'Avukat profili' },
+    { href: '/buro', ad: 'Erciş büro bilgileri' },
     { href: '/akademik-profil', ad: 'Akademik profil' },
     { href: '/english-speaking-lawyer', ad: 'English-speaking lawyer' },
     { href: '/ar', ad: 'Arabic landing' },
@@ -126,19 +127,22 @@ export default function SiteHaritasiPage() {
 
                 <section className="mb-12">
                     <h2 className="text-lg font-heading font-bold text-charcoal mb-4">
-                        Bölgesel hukuki bilgilendirme
+                        Büro ve iletişim (Erciş / Van)
                     </h2>
                     <p className="text-xs text-ink-muted mb-3">
-                        Reklam niteliğinde değildir; ana sayfada listelenmez.
+                        TBB Reklam Yasağı Yönetmeliği m.7/1-d kapsamında büro adresi, telefon, e-posta ve çalışma saatleri.
                     </p>
-                    <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        {BOLGELER.map((b) => (
-                            <li key={b.slug}>
-                                <Link href={`/${b.slug}`} className="text-sm text-charcoal/70 hover:text-accent">
-                                    {b.ilce} — bilgilendirme
-                                </Link>
-                            </li>
-                        ))}
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <li>
+                            <Link href="/buro" className="text-sm text-charcoal/70 hover:text-accent">
+                                Erciş büro bilgileri ve hukuki bilgilendirme
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="/avukat-fethi-guzel" className="text-sm text-charcoal/70 hover:text-accent">
+                                Av. Fethi Güzel profili
+                            </Link>
+                        </li>
                     </ul>
                 </section>
 

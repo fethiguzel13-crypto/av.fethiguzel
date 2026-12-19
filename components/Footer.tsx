@@ -69,10 +69,10 @@ export default function Footer() {
                     Google Haritalar&apos;da Aç →
                   </a>
                   <Link
-                    href="/ercis-avukat"
+                    href="/buro"
                     className="flex items-center min-h-6 mt-1 text-cream/55 text-xs font-bold uppercase tracking-widest hover:text-accent-light"
                   >
-                    Erciş hukuki bilgilendirme
+                    Erciş büro bilgileri
                   </Link>
                 </div>
               </div>
@@ -286,7 +286,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-6 text-center text-cream/55 text-xs font-sans leading-relaxed max-w-3xl mx-auto">
-          Av. Fethi Güzel — özel hukuk alanında doktora çalışmaları yürüten avukat ve arabulucu; e-duruşma monografisi yazarı; iyi düzeyde İngilizce.
+          Av. Fethi Güzel — özel hukuk alanında doktora çalışmaları yürüten avukat (Erciş / Van); e-duruşma monografisi yazarı; iyi düzeyde İngilizce.
           Site; mevzuat, akademik şerh, vatandaş bilgilendirme rehberleri ve hesaplama araçları sunar.
         </p>
       </div>

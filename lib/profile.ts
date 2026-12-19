@@ -10,7 +10,7 @@ export const PROFILE = {
     name: 'Av. Fethi Güzel',
     shortName: 'Fethi Güzel',
     alternateNames: ['Avukat Fethi Güzel', 'Fethi Güzel', 'Av. Fethi Güzel'],
-    jobTitle: 'Avukat & Arabulucu',
+    jobTitle: 'Avukat',
     email: 'fethiguzel@hotmail.com',
     /** Büro telefonu: `display` ekranda, `e164` tel: bağlantısı ve JSON-LD için. */
     phone: {
@@ -59,7 +59,7 @@ export const PROFILE = {
         mapEmbed:
             'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sETSA+Et+Lokantas%C4%B1+Zenginler+%C4%B0%C5%9F+Han%C4%B1+Erci%C5%9F!3m1!1str!5m1!1str',
     },
-    photo: '/images/av-fethi-guzel-van-ercis-avukat.jpg',
+    photo: '/images/av-fethi-guzel.jpg',
     ogImage: '/images/av-fethi-guzel-og.jpg',
     social: {
         instagram: {
@@ -150,7 +150,7 @@ export type Bolge = {
 };
 
 export const BOLGELER: Bolge[] = [
-    { ad: 'Erciş hukuki bilgilendirme', ilce: 'Erciş', il: 'Van', slug: 'ercis-avukat', merkezOfis: true },
+    { ad: 'Erciş büro ve hukuki bilgilendirme', ilce: 'Erciş', il: 'Van', slug: 'buro', merkezOfis: true },
     { ad: 'Van hukuki bilgilendirme', ilce: 'Van', il: 'Van', slug: 'van-avukat' },
     { ad: 'Çaldıran hukuki bilgilendirme', ilce: 'Çaldıran', il: 'Van', slug: 'caldiran-avukat' },
     { ad: 'Özalp hukuki bilgilendirme', ilce: 'Özalp', il: 'Van', slug: 'ozalp-avukat' },
@@ -172,7 +172,7 @@ export function bolgeBySlug(slug: string): Bolge | undefined {
 export const SOCIAL_SAME_AS = [
     SITE_URL,
     `${SITE_URL}/avukat-fethi-guzel`,
-    `${SITE_URL}/ercis-avukat`,
+    `${SITE_URL}/buro`,
     `${SITE_URL}/akademik-profil`,
     `${SITE_URL}/eserlerim`,
     PROFILE.book.url,
@@ -187,5 +187,5 @@ export const CREDENTIAL_BULLETS = [
     `Yayımlanmış eserler: ${PROFILE.books.map((k) => `“${k.shortTitle}” (${k.publisher})`).join(' ve ')} monografileri.`,
     'İyi düzeyde İngilizce; yabancılar, uluslararası belgeler ve İngilizce yazışma gerektiren dosyalarda iletişim imkânı.',
     'Kanun metni, akademik şerh ve Yargıtay kararlarını bir arada sunan açık erişimli hukuk portalının kurucusu.',
-    `Merkez ofis: Erciş / Van; Doğu Anadolu ve ihtiyaç halinde diğer illerde dosya takibi.`,
+    `Merkez ofis: Erciş / Van.`,
 ] as const;

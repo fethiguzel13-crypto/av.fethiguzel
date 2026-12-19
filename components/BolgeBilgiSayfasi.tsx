@@ -4,8 +4,8 @@ import Link from "@/components/SiteLink";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
-import { BookOpen, Scale, ArrowRight, MapPin, Info } from 'lucide-react';
-import { SITE_URL, PROFILE } from '@/lib/profile';
+import { BookOpen, Scale, ArrowRight, MapPin, Info, Phone, Mail, Clock } from 'lucide-react';
+import { SITE_URL, PROFILE, SOCIAL_SAME_AS } from '@/lib/profile';
 import type { BolgeBilgi } from '@/lib/bolge-bilgi';
 import { BOLGE_BILGILERI } from '@/lib/bolge-bilgi';
 import { BOLGE_MAKALELER } from '@/lib/bolge-makaleler';
@@ -14,7 +14,9 @@ import { yayindakiBaglantilar } from '@/lib/vatandas-rehberi/published';
 
 export default function BolgeBilgiSayfasi({ veri }: { veri: BolgeBilgi }) {
   const pageUrl = `${SITE_URL}/${veri.slug}`;
-  const other = BOLGE_BILGILERI.filter((b) => b.slug !== veri.slug).slice(0, 8);
+  const other = veri.merkezOfis
+    ? []
+    : BOLGE_BILGILERI.filter((b) => b.slug !== veri.slug && !b.merkezOfis).slice(0, 8);
   const ilgiliRehberler = yayindakiBaglantilar(veri.relatedBilgi);
 
   const articleLd = {
@@ -47,34 +49,47 @@ export default function BolgeBilgiSayfasi({ veri }: { veri: BolgeBilgi }) {
   };
 
   // Görünür kırıntı ve şema aynı listeden (G12).
-  const kirinti = [
-    { ad: 'Bölgesel bilgilendirme', yol: '/hizmet-bolgeleri' },
-    { ad: veri.yerlesim, yol: `/${veri.slug}` },
-  ];
+  const kirinti = veri.merkezOfis
+    ? [{ ad: 'Büro (Erciş / Van)', yol: '/buro' }]
+    : [
+        { ad: 'Bölgesel bilgilendirme', yol: '/hizmet-bolgeleri' },
+        { ad: veri.yerlesim, yol: `/${veri.slug}` },
+      ];
 
   const officeLd = veri.merkezOfis
     ? {
         '@context': 'https://schema.org',
         '@type': 'LegalService',
+        '@id': `${SITE_URL}/#organization`,
         name: 'Av. Fethi Güzel Hukuk Bürosu',
         url: pageUrl,
+        logo: `${SITE_URL}/icon-512.png`,
         image: `${SITE_URL}${PROFILE.photo}`,
         email: PROFILE.email,
+        telephone: PROFILE.phone.e164,
         address: {
           '@type': 'PostalAddress',
           streetAddress: PROFILE.office.street,
           addressLocality: PROFILE.office.locality,
           addressRegion: PROFILE.office.region,
           postalCode: PROFILE.office.postalCode,
-          addressCountry: 'TR',
+          addressCountry: PROFILE.office.country,
         },
         geo: {
           '@type': 'GeoCoordinates',
           latitude: PROFILE.office.latitude,
           longitude: PROFILE.office.longitude,
         },
-        areaServed: { '@type': 'City', name: veri.yerlesim },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${PROFILE.office.mapQuery}`,
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '18:00',
+        },
+        founder: yazarRef(),
         employee: yazarRef(),
+        sameAs: [...SOCIAL_SAME_AS],
       }
     : null;
 
@@ -202,22 +217,70 @@ export default function BolgeBilgiSayfasi({ veri }: { veri: BolgeBilgi }) {
         </section>
 
         {veri.merkezOfis && (
-          <section className="mb-10 rounded-2xl border border-charcoal/[0.08] bg-white p-6">
-            <h2 className="text-base font-heading font-bold text-charcoal mb-2">Büro adresi</h2>
-            <p className="text-sm text-charcoal/70 leading-relaxed mb-1">
-              {PROFILE.name}
+          <section className="mb-10 rounded-2xl border border-charcoal/[0.08] bg-white p-6 sm:p-8" aria-labelledby="buro-iletisim-baslik">
+            <h2 id="buro-iletisim-baslik" className="text-lg font-heading font-bold text-charcoal mb-4">
+              Büro adresi ve iletişim (Erciş / Van)
+            </h2>
+            <p className="text-sm font-semibold text-charcoal mb-3">
+              {PROFILE.name} — {PROFILE.jobTitle}
             </p>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              {PROFILE.office.streetLines.join(', ')}
-              <br />
-              {PROFILE.office.locality} / {PROFILE.office.region} {PROFILE.office.postalCode}
-              <br />
-              {PROFILE.office.landmark}
-            </p>
-            <p className="text-xs text-ink-muted mt-3">
-              Kimlik ve adres bilgisi; iş edinme çağrısı veya sonuç vaadi değildir.{' '}
+            <div className="grid sm:grid-cols-2 gap-4 text-sm text-ink-muted">
+              <div className="flex items-start gap-2.5">
+                <MapPin size={16} className="text-accent shrink-0 mt-0.5" aria-hidden />
+                <div>
+                  <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-1">Adres</p>
+                  <p className="leading-relaxed">
+                    {PROFILE.office.streetLines.join(', ')}
+                    <br />
+                    {PROFILE.office.locality} / {PROFILE.office.region} {PROFILE.office.postalCode}
+                    <br />
+                    <span className="text-xs">{PROFILE.office.landmark}</span>
+                  </p>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${PROFILE.office.mapQuery}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-2 text-xs font-semibold text-accent-ink hover:underline"
+                  >
+                    Google Haritalar&apos;da aç →
+                  </a>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <Phone size={16} className="text-accent shrink-0 mt-0.5" aria-hidden />
+                  <div>
+                    <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-0.5">Telefon</p>
+                    <a href={`tel:${PROFILE.phone.e164}`} className="text-charcoal hover:text-accent-ink font-medium">
+                      {PROFILE.phone.display}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Mail size={16} className="text-accent shrink-0 mt-0.5" aria-hidden />
+                  <div>
+                    <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-0.5">E-posta</p>
+                    <a href={`mailto:${PROFILE.email}`} className="text-charcoal hover:text-accent-ink font-medium">
+                      {PROFILE.email}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Clock size={16} className="text-accent shrink-0 mt-0.5" aria-hidden />
+                  <div>
+                    <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-0.5">Çalışma saatleri</p>
+                    <p>Hafta içi 09:00 – 18:00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className="text-xs text-ink-muted mt-4 pt-4 border-t border-charcoal/[0.06]">
               <Link href="/avukat-fethi-guzel" className="text-accent-ink font-semibold hover:underline">
-                Profil sayfası
+                Avukat profili
+              </Link>
+              {' · '}
+              <Link href="/akademik-profil" className="text-accent-ink font-semibold hover:underline">
+                Akademik profil
               </Link>
               {' · '}
               <Link href="/on-form" className="text-accent-ink font-semibold hover:underline">

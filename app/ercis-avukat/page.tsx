@@ -1,28 +1,9 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import BolgeBilgiSayfasi from '@/components/BolgeBilgiSayfasi';
-import { bolgeBilgiBySlug } from '@/lib/bolge-bilgi';
-import { SITE_URL } from '@/lib/profile';
-import { paylasimMeta } from '@/lib/paylasim';
+import { permanentRedirect } from 'next/navigation';
 
-const SLUG = 'ercis-avukat';
-const veri = bolgeBilgiBySlug(SLUG);
-
-export const metadata: Metadata = veri
-  ? {
-      title: { absolute: veri.title },
-      description: veri.description,
-      alternates: { canonical: `${SITE_URL}/${SLUG}` },
-      ...paylasimMeta({ baslik: veri.title, aciklama: veri.description, adres: `/${SLUG}`, tur: 'site', ogTuru: 'article' }),
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
-      },
-    }
-  : { title: 'Sayfa bulunamadı' };
-
-export default function BolgePage() {
-  if (!veri) notFound();
-  return <BolgeBilgiSayfasi veri={veri} />;
+/**
+ * TBB Reklam Yasağı Yönetmeliği m.7/1-e uyumu: eski `/ercis-avukat` adresi
+ * kalıcı olarak tarafsız `/buro` büro bilgisi sayfasına yönlenir.
+ */
+export default function ErcisAvukatRedirect() {
+  permanentRedirect('/buro');
 }

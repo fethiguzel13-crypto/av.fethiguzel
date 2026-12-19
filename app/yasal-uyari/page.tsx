@@ -29,7 +29,7 @@ export default function YasalUyariPage() {
 
                 <div className="space-y-5 text-[15px] leading-relaxed text-charcoal/80">
                     <p>
-                        <strong>https://avfethiguzel.com</strong> ve bağlı mobil uygulama (birlikte
+                        <strong>https://www.avfethiguzel.com</strong> ve bağlı mobil uygulama (birlikte
                         &quot;Portal&quot;), Av. Fethi Güzel tarafından sunulan bilgilendirme amaçlı bir
                         dijital hukuk kütüphanesidir.
                     </p>

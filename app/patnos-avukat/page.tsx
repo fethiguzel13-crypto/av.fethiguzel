@@ -15,9 +15,8 @@ export const metadata: Metadata = veri
       alternates: { canonical: `${SITE_URL}/${SLUG}` },
       ...paylasimMeta({ baslik: veri.title, aciklama: veri.description, adres: `/${SLUG}`, tur: 'site', ogTuru: 'article' }),
       robots: {
-        index: true,
+        index: false,
         follow: true,
-        googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
       },
     }
   : { title: 'Sayfa bulunamadı' };

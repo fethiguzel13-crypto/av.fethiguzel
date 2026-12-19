@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         anahtar: 'hizmet-bolgeleri',
     }),
     robots: {
-        index: true,
+        index: false,
         follow: true,
     },
 };

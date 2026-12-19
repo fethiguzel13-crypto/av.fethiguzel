@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
 import { PROFILE, SITE_URL, SOCIAL_SAME_AS } from '@/lib/profile';
+import { yazarRef } from '@/lib/yazar';
 import { Mail, BookOpen, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -26,20 +27,23 @@ export const metadata: Metadata = {
 export default function EnglishLawyerPage() {
     const ld = {
         '@context': 'https://schema.org',
-        '@type': 'Attorney',
-        name: PROFILE.name,
-        knowsLanguage: ['Turkish', 'English'],
+        '@type': 'LegalService',
+        '@id': `${SITE_URL}/#organization`,
+        name: `${PROFILE.name} Law Office`,
         url: `${SITE_URL}/english-speaking-lawyer`,
         image: `${SITE_URL}${PROFILE.photo}`,
         email: PROFILE.email,
+        telephone: PROFILE.phone.e164,
         address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Erciş',
-            addressRegion: 'Van',
-            addressCountry: 'TR',
+            streetAddress: PROFILE.office.street,
+            addressLocality: PROFILE.office.locality,
+            addressRegion: PROFILE.office.region,
+            postalCode: PROFILE.office.postalCode,
+            addressCountry: PROFILE.office.country,
         },
-        description:
-            'Turkish lawyer with professional working English; private-law doctoral studies; author of e-hearing monograph.',
+        founder: yazarRef(),
+        employee: yazarRef(),
         sameAs: [...SOCIAL_SAME_AS],
     };
 
@@ -57,9 +61,9 @@ export default function EnglishLawyerPage() {
                     English-speaking lawyer in Turkey
                 </h1>
                 <p className="text-charcoal/65 text-lg leading-relaxed mb-8">
-                    <strong className="text-charcoal">{PROFILE.name}</strong> is a Turkish attorney and mediator based in
-                    Erciş / Van. He conducts doctoral research in private law, is the author of a published monograph on
-                    e-hearings in civil procedure, and communicates in English at a professional working level.
+                    <strong className="text-charcoal">{PROFILE.name}</strong> is a Turkish attorney based in
+                    Erciş / Van. He conducts doctoral research in private law, is the author of published monographs in
+                    private and procedural law, and communicates in English at a professional working level.
                 </p>
 
                 <div className="relative w-full max-w-xs aspect-square rounded-2xl overflow-hidden border border-charcoal/10 mb-10">
@@ -78,9 +82,8 @@ export default function EnglishLawyerPage() {
                         <div>
                             <h2 className="font-heading font-bold text-charcoal mb-1">Practice focus</h2>
                             <p className="text-sm text-ink-muted leading-relaxed">
-                                Civil and commercial matters, family and inheritance, employment, enforcement, and criminal
-                                defence — subject to a formal retainer. Office in Erciş; remote video/email intake available
-                                for clients in Ankara and elsewhere in Turkey.
+                                Civil and commercial matters, family and inheritance, employment, enforcement, mediation, and criminal
+                                defence — subject to a formal retainer. Office in Erciş, Van; remote video/email intake available.
                             </p>
                         </div>
                     </div>

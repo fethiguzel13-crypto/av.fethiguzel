@@ -42,25 +42,25 @@ const DISCLAIMER_FAQ: BolgeFaq = {
 
 export const BOLGE_BILGILERI: BolgeBilgi[] = [
   {
-    slug: 'ercis-avukat',
+    slug: 'buro',
     yerlesim: 'Erciş',
     il: 'Van',
     merkezOfis: true,
-    dizinAd: 'Erciş hukuki bilgilendirme',
-    title: 'Av. Fethi Güzel — Erciş / Van | Büro adresi ve hukuki bilgilendirme',
+    dizinAd: 'Erciş büro ve hukuki bilgilendirme',
+    title: 'Av. Fethi Güzel — Erciş, Van Büro Adresi ve İletişim',
     description:
-      'Av. Fethi Güzel’in bürosu Van ili Erciş ilçesindedir. Miras, aile, icra ve taşınmaz konularında genel hukuki bilgilendirme. Sonuç vaadi ve reklam yok.',
+      'Av. Fethi Güzel’in Van ili Erciş ilçesindeki avukatlık bürosu: adres, telefon, e-posta, çalışma saatleri ve miras, aile, icra, taşınmaz konularında genel hukuki bilgilendirme.',
     keywords: [
       'Av. Fethi Güzel',
       'Fethi Güzel Erciş',
       'Erciş miras paylaşımı',
       'Erciş icra takibi',
     ],
-    h1: 'Av. Fethi Güzel — Erciş’te hukuki bilgilendirme',
-    eyebrow: 'Büro bu yerleşimde · Erciş / Van',
+    h1: 'Av. Fethi Güzel — Erciş, Van Büro Bilgileri',
+    eyebrow: 'Büro bilgileri · Erciş / Van',
     lead: [
-      'Av. Fethi Güzel’in avukatlık bürosu Van ili Erciş ilçesinde, Van Yolu Mahallesi Zenginler İş Hanı’ndadır. Bu sayfa iş edinme metni değildir; ofisin bulunduğu yerleşimde sık sorulan hukuki konuları sade dilde açıklar.',
-      'Erciş’te tapu devri, miras intikali, aile hukuku ve icra dosyaları günlük hayatta en sık sorulan konuların başında gelir. Aşağıdaki metin mevzuat ve vatandaş rehberlerine yönlendirir; “en iyi avukat” veya sonuç vaadi içermez.',
+      'Av. Fethi Güzel’in avukatlık bürosu Van ili Erciş ilçesinde, Van Yolu Mahallesi Karayusuf Bey Bulvarı Zenginler İş Hanı Kat 5 Daire 33 adresindedir. Aşağıda büro iletişim bilgileri ile birlikte miras, aile, icra ve taşınmaz hukukuna ilişkin genel bilgilendirme notları yer alır.',
+      'Bu sayfadaki hukuki açıklamalar mevzuat ve vatandaş rehberlerine yönlendiren genel çerçevedir; somut dosyada değerlendirme belge ve delil durumuna göre yapılır.',
     ],
     sections: [
       {

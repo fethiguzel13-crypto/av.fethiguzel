@@ -3,9 +3,9 @@
  *
  * Veriler `lib/profile.ts`'ten türetilir; burada yeni kimlik bilgisi tanımlanmaz. İçerik sayfaları yazarı
  * `yazarRef()` ile anar: kök yerleşimdeki tam düğüme `@id` ile bağlanır, aynı kişi ayrı varlık olarak görünmez.
- * `jobTitle` ve `areaServed` reklam yasağı kararını bekler (raporlar/kullaniciya-sorular.md 11–12).
+ * TBB Reklam Yasağı Yönetmeliği m.6/5 ve m.7/1-d/e uyumu: `jobTitle` yalnız "Avukat", çok şehirli `areaServed` yoktur.
  */
-import { BOLGELER, PROFILE, SITE_URL, SOCIAL_SAME_AS } from './profile';
+import { PROFILE, SITE_URL, SOCIAL_SAME_AS } from './profile';
 
 export const YAZAR_ID = `${SITE_URL}/#person`;
 export const YAZAR_SAYFA = `${SITE_URL}/avukat-fethi-guzel`;
@@ -59,7 +59,7 @@ export function yazarPersonDugumu() {
     alternateName: PROFILE.alternateNames.filter((ad) => ad !== PROFILE.name),
     jobTitle: PROFILE.jobTitle,
     description:
-      'Erciş / Van merkezli avukat ve arabulucu; özel hukuk doktora çalışmaları; e-duruşma ve arsa payı karşılığı inşaat sözleşmesi monografilerinin yazarı; iyi düzeyde İngilizce.',
+      'Erciş, Van’da faaliyet gösteren avukat; özel hukuk doktora çalışmaları; e-duruşma ve arsa payı karşılığı inşaat sözleşmesi monografilerinin yazarı; iyi düzeyde İngilizce.',
     image: {
       '@type': 'ImageObject',
       url: `${SITE_URL}${PROFILE.photo}`,
@@ -77,7 +77,6 @@ export function yazarPersonDugumu() {
       postalCode: PROFILE.office.postalCode,
       addressCountry: 'TR',
     },
-    areaServed: BOLGELER.map((b) => ({ '@type': 'City', name: b.ilce })),
     knowsAbout: [
       'Özel hukuk',
       'Doktora çalışmaları',
