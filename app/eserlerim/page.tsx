@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
 import { ShoppingCart, ArrowRight } from 'lucide-react';
 import { PROFILE, SITE_URL } from '@/lib/profile';
-import { YAZAR, ESERLER, kitapLd, yazarRef } from '@/lib/yazar';
+import { YAZAR, ESERLER, MAKALELER, kitapLd, makaleLd, makaleYolu, yazarRef } from '@/lib/yazar';
 import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 
 export default function EserlerimPage() {
@@ -41,6 +41,7 @@ export default function EserlerimPage() {
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(bookLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(showcaseImageLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(MAKALELER.map(makaleLd)) }} />
 
       <main id="main-content" className="pt-40 pb-20 px-6 max-w-7xl mx-auto">
         <Kirinti
@@ -138,6 +139,33 @@ export default function EserlerimPage() {
             </div>
           </section>
         ))}
+
+        <section aria-labelledby="hakemli-makaleler" className="border-t border-charcoal/10 pt-14 sm:pt-16 mb-16 sm:mb-20">
+          <h2 id="hakemli-makaleler" className="text-2xl sm:text-3xl font-heading font-bold text-charcoal mb-6">
+            Hakemli dergi makaleleri
+          </h2>
+          <ul className="space-y-5">
+            {[...MAKALELER].reverse().map((m) => (
+              <li key={m.slug} className="surface-card p-6 sm:p-8">
+                <Link href={makaleYolu(m)} className="block font-heading font-bold text-charcoal text-xl leading-snug hover:text-accent-ink">
+                  {m.title}
+                </Link>
+                <p className="text-accent-ink text-sm mt-2">
+                  {YAZAR.ad} · {m.journal}, C. {m.volume}, S. {m.issue}, {m.year}, s. {m.pageStart}-{m.pageEnd}
+                </p>
+                <p className="text-ink-muted text-sm font-mono mt-1">DOI {m.doi}</p>
+                <div className="flex flex-wrap gap-4 mt-4 text-sm font-bold">
+                  <Link href={makaleYolu(m)} className="text-accent-ink hover:underline">
+                    Özet ve künye →
+                  </Link>
+                  <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">
+                    Tam metin (DergiPark) ↗
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/*
           Sitedeki yayınlar (G16): Sayfa yalnız kitabı gösteriyordu; yazarın sitedeki asıl külliyatı olan şerhler ve

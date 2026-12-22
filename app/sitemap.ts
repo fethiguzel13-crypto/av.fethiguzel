@@ -3,6 +3,7 @@ import { publishableMevzuat, publishableRehber } from '@/lib/publishable';
 import fs from 'fs';
 import path from 'path';
 import { maddeYolu } from '@/lib/madde-yolu';
+import { MAKALELER, makaleYolu } from '@/lib/yazar';
 
 // Sabit yayın (output: 'export'): dosya derlemede bir kez üretilir.
 export const dynamic = 'force-static';
@@ -36,6 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/hesaplama`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/makaleler`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/eserlerim`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.75 },
+    ...MAKALELER.map((m) => ({
+      url: `${baseUrl}${makaleYolu(m)}`,
+      lastModified: new Date(m.datePublished),
+      changeFrequency: 'yearly' as const,
+      priority: 0.85,
+    })),
     { url: `${baseUrl}/e-durusma`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/akademik-profil`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/english-speaking-lawyer`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },

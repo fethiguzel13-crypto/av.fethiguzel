@@ -127,6 +127,59 @@ export const PROFILE = {
             ],
         },
     ],
+    /** ORCID kimliği — makale künyesinden (DergiPark, 2026-12-22). */
+    orcid: 'https://orcid.org/0009-0009-0301-9632',
+    /**
+     * Hakemli dergi makaleleri, yayın sırasıyla. Künyeler derginin DergiPark makale sayfasından alınır; yeni makale
+     * listenin sonuna eklenir. Her kayıt /eserlerim/makale/{slug} sayfasını, ScholarlyArticle verisini ve sitemap
+     * girişini üretir.
+     */
+    articles: [
+        {
+            slug: 'adli-surecteki-cocukta-nuksun-yapisal-nedenleri',
+            title: 'Adli Süreçteki Çocukta Nüksün Yapısal Nedenleri: Hukuk ve Gelişimsel Risk Yaklaşımı Ekseninde Karşılaştırmalı Bir Reform Modeli',
+            shortTitle: 'Adli süreçteki çocukta nüksün yapısal nedenleri',
+            titleEn:
+                'Structural Causes of Recidivism in Children in the Judicial Process: A Comparative Reform Model through the Lens of Law and Developmental Risk',
+            journal: 'Kırklareli Üniversitesi Hukuk Fakültesi Dergisi',
+            journalShort: 'KLÜHFD',
+            volume: '4',
+            issue: '2',
+            year: '2026',
+            pageStart: '335',
+            pageEnd: '377',
+            datePublished: '2026-12-22',
+            dateReceived: '2026-07-02',
+            dateAccepted: '2026-10-29',
+            doi: '10.62124/kluhfd.1985110',
+            articleType: 'Araştırma makalesi',
+            field: 'Ceza hukuku',
+            affiliation: 'Çankaya Üniversitesi Hukuk Fakültesi',
+            license: 'CC BY-NC-ND 4.0',
+            url: 'https://dergipark.org.tr/tr/pub/kluhfd/article/1985110',
+            pdfUrl: 'https://dergipark.org.tr/tr/download/article-file/6176627',
+            keywords: [
+                'Suça sürüklenen çocuk',
+                'Çocuk adaleti',
+                'Sosyal inceleme raporu',
+                'Gelişimsel kriminoloji',
+                'Yönlendirme',
+                'Biyopsikososyal değerlendirme',
+                'Nüks',
+            ],
+            keywordsEn: [
+                'Children pushed to crime',
+                'Juvenile justice',
+                'Social inquiry report',
+                'Developmental criminology',
+                'Diversion',
+                'Biopsychosocial assessment',
+                'Recidivism',
+            ],
+            summary:
+                'Makale, suça sürüklenen çocuklara ilişkin Türk hukuku düzeninin nüksü neden önleyemediği sorusunu ele almıştır. Çalışmada sorunun kaynağı, fiile odaklanan ve çocuğun sosyoekonomik ve ailevi koşullarını dışarıda bırakan kusur ilkesi olarak gösterilmiştir. Bu uyumsuzluk, hukuki çerçevenin örtük fail modeli, gelişimsel kriminoloji bulguları ve sosyal inceleme raporunun işlevsizliği olmak üzere üç düzeyde incelenmiştir. Karşılaştırmalı bölümde erken ve zorunlu biyopsikososyal değerlendirmeyle nüks oranını düşüren Gürcistan ile yargılama öncesi yönlendirme mekanizması kurmadığı için reformu şeklî kalan Malezya karşılaştırılmıştır. Bu tespitlerden hareketle Türk hukuku için üç öneri geliştirilmiştir: 5395 sayılı Çocuk Koruma Kanunu m.35 değiştirilerek sosyal inceleme raporunun zorunlu ve işlevsel hâle getirilmesi, savcılık eliyle işleyen bir yönlendirme kapısı kurulması ve aile düzeyindeki müdahalenin destekleyici fakat bağlayıcı tedbirlere dönüştürülmesi.',
+        },
+    ],
     /** Bilgilendirme odaklı hizmet alanları — reklam vaadi yok */
     practiceAreas: [
         'Ceza hukuku',
@@ -184,6 +237,7 @@ export const SOCIAL_SAME_AS = [
     `${SITE_URL}/eserlerim`,
     PROFILE.book.url,
     PROFILE.books[1].url,
+    PROFILE.orcid,
     PROFILE.social.instagram.url,
     PROFILE.social.twitter.url,
     'https://play.google.com/store/apps/details?id=com.avfethiguzel.hukuk',
@@ -192,6 +246,7 @@ export const SOCIAL_SAME_AS = [
 export const CREDENTIAL_BULLETS = [
     `${PROFILE.academic.headline} — medeni, borçlar, ticaret ve usul hukuku ekseninde akademik araştırma.`,
     `Yayımlanmış eserler: ${PROFILE.books.map((k) => `“${k.shortTitle}” (${k.publisher})`).join(' ve ')} monografileri.`,
+    `Hakemli dergi makaleleri: ${PROFILE.articles.map((m) => `“${m.shortTitle}” (${m.journalShort} ${m.volume}/${m.issue}, ${m.year})`).join(', ')}.`,
     'İyi düzeyde İngilizce; yabancılar, uluslararası belgeler ve İngilizce yazışma gerektiren dosyalarda iletişim imkânı.',
     'Kanun metni, akademik şerh ve Yargıtay kararlarını bir arada sunan açık erişimli hukuk portalının kurucusu.',
     `Merkez ofis: Erciş / Van.`,

@@ -6,9 +6,9 @@ import Link from "@/components/SiteLink";
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Kirinti from '@/components/Kirinti';
-import { Scale, MapPin, BookOpen, Gavel, Mail, Phone, GraduationCap, Globe2, ExternalLink } from 'lucide-react'
+import { Scale, MapPin, BookOpen, Gavel, Mail, Phone, GraduationCap, Globe2, ExternalLink, FileText } from 'lucide-react'
 import { PROFILE, SITE_URL, SOCIAL_SAME_AS } from '@/lib/profile'
-import { YAZAR, ESERLER, kitapLd, yazarRef } from '@/lib/yazar';
+import { YAZAR, ESERLER, MAKALELER, kitapLd, makaleYolu, yazarRef } from '@/lib/yazar';
 import { siteSayilari, tr, yaklasik } from '@/lib/site-stats';
 
 const photoPath = PROFILE.photo
@@ -181,6 +181,21 @@ export default function AvukatFethiGuzelPage() {
                                 <span>
                                     <strong className="text-charcoal">Kitaplar:</strong>{' '}
                                     {ESERLER.map((k) => `${k.shortTitle} (${k.publisher})`).join(' · ')}
+                                </span>
+                            </li>
+                            <li className="flex gap-3">
+                                <FileText className="text-accent shrink-0 mt-0.5" size={18} />
+                                <span>
+                                    <strong className="text-charcoal">Hakemli makaleler:</strong>{' '}
+                                    {MAKALELER.map((m, i) => (
+                                        <span key={m.slug}>
+                                            {i > 0 && ' · '}
+                                            <Link href={makaleYolu(m)} className="text-accent-ink hover:underline">
+                                                {m.shortTitle}
+                                            </Link>{' '}
+                                            ({m.journalShort} {m.volume}/{m.issue}, {m.year})
+                                        </span>
+                                    ))}
                                 </span>
                             </li>
                             <li className="flex gap-3">

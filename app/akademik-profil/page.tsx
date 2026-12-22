@@ -7,8 +7,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Kirinti from '@/components/Kirinti';
 import { PROFILE, SITE_URL, CREDENTIAL_BULLETS, SOCIAL_SAME_AS } from '@/lib/profile';
-import { BookOpen, GraduationCap, Globe2, ExternalLink } from 'lucide-react';
-import { YAZAR, ESERLER, kitapLd, yazarRef } from '@/lib/yazar';
+import { BookOpen, GraduationCap, Globe2, ExternalLink, FileText } from 'lucide-react';
+import { YAZAR, ESERLER, MAKALELER, kitapLd, makaleLd, makaleYolu, yazarRef } from '@/lib/yazar';
 
 export const metadata: Metadata = {
     title: 'Akademik Profil | Doktora, Kitap ve Özel Hukuk',
@@ -41,7 +41,7 @@ export default function AkademikProfilPage() {
                 about: 'Private law / civil law doctoral research',
             },
         ],
-        knowsAbout: [...PROFILE.academic.fields, 'e-duruşma', 'Medeni usul hukuku'],
+        knowsAbout: [...PROFILE.academic.fields, 'e-duruşma', 'Medeni usul hukuku', 'Çocuk adaleti'],
         sameAs: [...SOCIAL_SAME_AS],
     };
 
@@ -52,6 +52,7 @@ export default function AkademikProfilPage() {
             <Navbar />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(personLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(bookLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(MAKALELER.map(makaleLd)) }} />
 
             <main id="main-content" className="pt-32 sm:pt-40 pb-20 px-5 sm:px-6 max-w-4xl mx-auto">
                 <Kirinti
@@ -166,6 +167,30 @@ export default function AkademikProfilPage() {
                             Tüm eserler
                         </Link>
                     </div>
+                </section>
+
+                <section className="mb-12 surface-card p-6 sm:p-8">
+                    <div className="flex items-center gap-3 mb-4">
+                        <FileText className="text-accent" size={22} />
+                        <h2 className="text-xl font-heading font-bold text-charcoal">Hakemli dergi makaleleri</h2>
+                    </div>
+                    <ul className="space-y-5">
+                        {[...MAKALELER].reverse().map((m) => (
+                            <li key={m.slug}>
+                                <Link href={makaleYolu(m)} className="font-heading font-bold text-charcoal text-lg leading-snug hover:text-accent-ink">
+                                    {m.title}
+                                </Link>
+                                <p className="text-ink-muted text-sm mt-1">
+                                    {m.journal}, C. {m.volume}, S. {m.issue}, {m.year}, s. {m.pageStart}-{m.pageEnd} · DOI {m.doi}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-5 text-sm">
+                        <a href={PROFILE.orcid} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 text-accent-ink font-bold hover:underline">
+                            ORCID {PROFILE.orcid.replace('https://orcid.org/', '')} <ExternalLink size={14} />
+                        </a>
+                    </p>
                 </section>
 
                 <section className="mb-12 surface-card p-6 sm:p-8">

@@ -56,6 +56,54 @@ export function kitapLd(k: Eser) {
   };
 }
 
+/** Hakemli dergi makaleleri (yayın sırasıyla). */
+export const MAKALELER = PROFILE.articles;
+export type Makale = (typeof MAKALELER)[number];
+
+export const makaleYolu = (m: Makale) => `/eserlerim/makale/${m.slug}`;
+
+/** Atıf satırı: Yazar, “Başlık”, Dergi, C. 4, S. 2, 2026, s. 335-377, DOI. */
+export function makaleKunye(m: Makale) {
+  return `${PROFILE.shortName}, “${m.title}”, ${m.journal}, C. ${m.volume}, S. ${m.issue}, ${m.year}, s. ${m.pageStart}-${m.pageEnd}, DOI: ${m.doi}.`;
+}
+
+/** Hakemli makale için ScholarlyArticle düğümü; yayıncı sayfası ve DOI `sameAs` ile bağlanır. */
+export function makaleLd(m: Makale) {
+  const sayfa = `${SITE_URL}${makaleYolu(m)}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle' as const,
+    '@id': `${sayfa}#makale`,
+    headline: m.title.length > 110 ? m.shortTitle : m.title,
+    name: m.title,
+    alternativeHeadline: m.titleEn,
+    author: { ...yazarRef(), affiliation: { '@type': 'Organization' as const, name: m.affiliation } },
+    datePublished: m.datePublished,
+    inLanguage: 'tr',
+    abstract: m.summary,
+    keywords: [...m.keywords, ...m.keywordsEn].join(', '),
+    about: m.field,
+    pageStart: m.pageStart,
+    pageEnd: m.pageEnd,
+    license: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+    identifier: { '@type': 'PropertyValue' as const, propertyID: 'DOI', value: m.doi },
+    url: sayfa,
+    mainEntityOfPage: sayfa,
+    sameAs: [`https://doi.org/${m.doi}`, m.url],
+    image: `${SITE_URL}${PROFILE.photo}`,
+    isPartOf: {
+      '@type': 'PublicationIssue' as const,
+      issueNumber: m.issue,
+      datePublished: m.year,
+      isPartOf: {
+        '@type': 'PublicationVolume' as const,
+        volumeNumber: m.volume,
+        isPartOf: { '@type': 'Periodical' as const, name: m.journal, alternateName: m.journalShort },
+      },
+    },
+  };
+}
+
 /** Makale, şerh, rehber, ders notu, karar ve kavram sayfalarındaki `author` alanı. */
 export function yazarRef() {
   return { '@type': 'Person' as const, '@id': YAZAR_ID, name: PROFILE.name, url: YAZAR_SAYFA };
@@ -69,7 +117,7 @@ export function yazarPersonDugumu() {
     alternateName: PROFILE.alternateNames.filter((ad) => ad !== PROFILE.name),
     jobTitle: PROFILE.jobTitle,
     description:
-      'Erciş, Van’da faaliyet gösteren avukat; özel hukuk doktora çalışmaları; e-duruşma ve arsa payı karşılığı inşaat sözleşmesi monografilerinin yazarı; iyi düzeyde İngilizce.',
+      'Erciş, Van’da faaliyet gösteren avukat; özel hukuk doktora çalışmaları; e-duruşma ve arsa payı karşılığı inşaat sözleşmesi monografilerinin ve hakemli dergi makalelerinin yazarı; iyi düzeyde İngilizce.',
     image: {
       '@type': 'ImageObject',
       url: `${SITE_URL}${PROFILE.photo}`,
@@ -97,6 +145,7 @@ export function yazarPersonDugumu() {
       'Türk Medeni Kanunu',
       'Türk Ticaret Kanunu',
       'Türk Ceza Kanunu',
+      'Çocuk adaleti',
       'İş hukuku',
       'Arabuluculuk',
       'İcra ve iflas',

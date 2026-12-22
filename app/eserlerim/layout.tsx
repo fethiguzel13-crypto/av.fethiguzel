@@ -6,7 +6,7 @@ import { paylasimMeta } from '@/lib/paylasim';
 export const metadata: Metadata = {
   title: 'Eserlerim ve Yayınlar',
   description:
-    'Av. Fethi Güzel’in kitabı, kanun şerhleri ve makaleleri: e-duruşma monografisi, yayınevi ve satış kanalları.',
+    'Av. Fethi Güzel’in kitapları, hakemli dergi makaleleri ve kanun şerhleri: e-duruşma ve arsa payı karşılığı inşaat monografileri, KLÜHFD makalesi, künye ve satış kanalları.',
   alternates: { canonical: 'https://www.avfethiguzel.com/eserlerim' },
   // Eser listesi yazarın "yayımlanmış eser" kartını paylaşır; ayrı kart üretilmez.
   ...paylasimMeta({ adres: '/eserlerim', tur: 'yazar', anahtar: 'akademik-profil' }),
